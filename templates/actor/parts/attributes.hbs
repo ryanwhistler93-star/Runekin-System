@@ -1,0 +1,35 @@
+<div class="attribute-grid" data-who="{{ch.who}}">
+  {{#each ch.attributeGroups as |group|}}
+  <div class="attribute-block">
+    <header class="attribute-header">
+      <a class="roll-link" data-action="rollAttribute" data-attribute="{{group.key}}" data-tooltip="{{localize "RUNEKIN.Roll.RollAttribute"}}">
+        <i class="fa-solid fa-dice-d6"></i> {{localize group.label}}
+      </a>
+      <input type="number" name="{{../ch.prefix}}system.attributes.{{group.key}}.value" value="{{group.attr.value}}" min="0" {{disabled ../ch.locked}}>
+      {{#if group.attr.bonus}}<span class="bonus" data-tooltip="{{localize "RUNEKIN.Bonus"}}">{{runekinSigned group.attr.bonus}}</span>{{/if}}
+      <span class="total">= {{group.attr.total}}</span>
+    </header>
+    {{#if @root.editMode}}
+    <p class="skill-points {{#if group.points.over}}over{{/if}}">
+      {{localize "RUNEKIN.SkillPoints"}}: {{group.points.used}} / {{group.points.allowed}}
+    </p>
+    {{/if}}
+    <ol class="skill-list">
+      {{#each group.skills as |skill|}}
+      <li class="skill">
+        <a class="roll-link skill-name" data-action="rollSkill" data-skill="{{skill.key}}">{{localize skill.label}}</a>
+        <input type="number" name="{{../../ch.prefix}}system.skills.{{skill.key}}.value" value="{{skill.value}}" min="0" {{disabled ../../ch.locked}}>
+        <span class="bonus">{{#if skill.bonus}}{{runekinSigned skill.bonus}}{{/if}}</span>
+        <span class="pool" data-tooltip="{{localize "RUNEKIN.PoolHint"}}">{{skill.pool}}d{{../../ch.sys.die}}</span>
+      </li>
+      {{/each}}
+    </ol>
+    {{#if group.points.over}}
+    <p class="skill-warning" role="alert">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      {{localize "RUNEKIN.SkillOverWarning" used=group.points.used allowed=group.points.allowed excess=group.points.excess attribute=(localize group.label)}}
+    </p>
+    {{/if}}
+  </div>
+  {{/each}}
+</div>

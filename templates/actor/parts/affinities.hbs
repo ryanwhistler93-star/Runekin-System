@@ -1,0 +1,30 @@
+<div class="item-group {{#if @root.collapsible}}collapsible-group {{#if (lookup @root.collapsed (concat section "-" ch.who))}}collapsed{{/if}}{{/if}}" data-who="{{ch.who}}">
+  {{#if @root.collapsible}}
+  <h3 class="section-title collapsible" data-action="toggleSection" data-section="{{section}}-{{ch.who}}">
+    <i class="fa-solid fa-chevron-down caret"></i> {{ch.actor.name}}
+  </h3>
+  {{/if}}
+  <div class="section-body">
+  <div class="affinity-grid">
+    {{#each ch.affinityRows as |row|}}
+    <div class="affinity {{row.resolved}}">
+      <label>{{localize row.label}}</label>
+      {{#if ../ch.locked}}
+      <span class="affinity-value">
+        {{localize row.resolvedLabel}}
+        {{#if row.overridden}}<span class="affinity-source source-{{row.source}}" data-tooltip="{{localize (concat "RUNEKIN.AffinitySource." row.source)}}">{{localize (concat "RUNEKIN.AffinitySource." row.source)}}</span>{{/if}}
+      </span>
+      {{else}}
+      <select name="{{../ch.prefix}}system.affinities.{{row.key}}" data-tooltip="{{localize "RUNEKIN.AffinityBaseHint"}}">
+        {{selectOptions @root.affinityOptions selected=row.value localize=true}}
+      </select>
+      {{#if row.overridden}}
+      <span class="resolved">{{localize "RUNEKIN.AffinityOverridden" source=(localize (concat "RUNEKIN.AffinitySource." row.source)) value=(localize row.resolvedLabel)}}</span>
+      {{/if}}
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+  <p class="hint">{{localize "RUNEKIN.AffinityOrderHint"}}</p>
+  </div>
+</div>

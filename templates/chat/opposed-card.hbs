@@ -1,0 +1,21 @@
+<div class="runekin-card opposed-card">
+  <header class="card-header">
+    <i class="fa-solid fa-shield"></i>
+    <h3>{{label}}</h3>
+  </header>
+  <div class="dice-pool">
+    {{#each faces as |f|}}
+    <span class="die d{{../die}} {{#if f.success}}success{{/if}} {{#if f.max}}max{{/if}}">{{f.value}}</span>
+    {{else}}
+    <span class="no-dice">{{localize "RUNEKIN.Roll.NoDice"}}</span>
+    {{/each}}
+  </div>
+  <div class="summary">
+    <span class="successes"><strong>{{successes}}</strong> {{localize "RUNEKIN.Roll.Successes"}}</span>
+    <span class="pool">{{pool}}d{{die}}</span>
+    <span class="tv">{{attacker}}: {{attackerSuccesses}}</span>
+  </div>
+  <p class="outcome verdict">{{verdict}}</p>
+  {{#each notes as |n|}}<p class="note">{{n}}</p>{{/each}}
+  <p class="max-count">{{localize "RUNEKIN.Roll.MaxResults"}}: {{maxResults}}</p>
+</div>

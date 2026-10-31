@@ -1,0 +1,26 @@
+<ol class="item-list project-list">
+  <li class="item-list-header">
+    <span class="name">{{localize "TYPES.Item.project"}}</span>
+    <span class="col">{{localize "RUNEKIN.Project.Skill"}}</span>
+    <span class="col wide">{{localize "RUNEKIN.Building.Progress"}}</span>
+    <span class="controls">{{#if editable}}<a data-action="itemCreate" data-type="project" data-tooltip="{{localize "RUNEKIN.Project.Add"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</span>
+  </li>
+  {{#each projects as |p|}}
+  <li class="item {{#if p.complete}}complete{{/if}}" data-item-id="{{p.item.id}}">
+    <a class="name" data-action="itemEdit"><img src="{{p.item.img}}" alt=""> {{p.item.name}} <span class="form-tag">{{p.category}}</span></a>
+    <span class="col">{{p.skill}}</span>
+    <span class="col wide progress-cell">
+      <span class="pbar"><span style="width: {{p.percent}}%"></span></span>
+      <b>{{p.item.system.progress}} / {{p.item.system.cost}}</b>
+    </span>
+    <span class="controls">
+      {{#if p.complete}}<i class="fa-solid fa-trophy done" data-tooltip="{{localize "RUNEKIN.Project.Complete"}}"></i>
+      {{else}}<a data-action="projectRoll" data-tooltip="{{localize "RUNEKIN.Project.RollTip"}}"><i class="fa-solid fa-dice"></i></a>{{/if}}
+      {{#if ../editable}}<a data-action="itemDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+    </span>
+  </li>
+  {{else}}
+  <li class="empty">{{localize "RUNEKIN.Project.None"}}</li>
+  {{/each}}
+</ol>
+<p class="hint">{{localize "RUNEKIN.Project.Hint"}}</p>

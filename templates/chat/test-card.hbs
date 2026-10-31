@@ -1,0 +1,55 @@
+<div class="runekin-card test-card outcome-{{outcome}}">
+  <header class="card-header">
+    {{#if item}}<img src="{{item.img}}" width="36" height="36" alt="">{{/if}}
+    <h3>{{label}}</h3>
+  </header>
+  <div class="dice-pool">
+    {{#each faces as |f|}}
+    <span class="die d{{../die}} {{#if f.success}}success{{/if}} {{#if f.max}}max{{/if}}">{{f.value}}</span>
+    {{else}}
+    <span class="no-dice">{{localize "RUNEKIN.Roll.NoDice"}}</span>
+    {{/each}}
+  </div>
+  <div class="summary">
+    <span class="successes"><strong>{{successes}}</strong> {{localize "RUNEKIN.Roll.Successes"}}</span>
+    <span class="pool">{{pool}}d{{die}}{{#if bonusDice}} ({{runekinSigned bonusDice}}){{/if}}</span>
+    {{#if tv}}<span class="tv">TV {{tv}}</span>{{/if}}
+  </div>
+  {{#if outcomeLabel}}<p class="outcome">{{outcomeLabel}}</p>{{/if}}
+  {{#if pressure}}<p class="pressure-note"><i class="fa-solid fa-skull"></i> {{localize "RUNEKIN.Roll.PressureGain" n=pressure}}</p>{{/if}}
+  {{#each notes as |n|}}<p class="note">{{n}}</p>{{/each}}
+  {{#if damage}}
+  <div class="damage">
+    <p>{{localize "RUNEKIN.Roll.DamageLine" amount=damage.amount type=damage.typeLabel range=damage.range}}</p>
+    {{#if damage.base}}<p class="note">{{localize "RUNEKIN.Roll.DamageBreakdown" weapon=damage.weapon base=damage.base successes=damage.successes}}</p>{{/if}}
+    {{#if damage.condition}}<p class="note">{{localize "RUNEKIN.Roll.ConditionNote"}}</p>{{/if}}
+    {{#unless contested}}
+    <button type="button" data-runekin-damage data-amount="{{damage.amount}}" data-type="{{damage.type}}">
+      <i class="fa-solid fa-heart-crack"></i> {{localize "RUNEKIN.Roll.ApplyDamage"}}
+    </button>
+    {{/unless}}
+  </div>
+  {{/if}}
+  {{#if conditionButtons.length}}
+  <div class="condition-offer">
+    <p class="note">{{localize "RUNEKIN.Condition.FantasticOffer"}}</p>
+    <p>{{#each conditionButtons as |c|}}{{c}} {{/each}}</p>
+  </div>
+  {{/if}}
+  {{#if effectButtons}}
+  <div class="card-buttons effect-buttons">{{{effectButtons}}}</div>
+  {{/if}}
+  {{#if contested}}
+  <div class="contest">
+    <h4><i class="fa-solid fa-crosshairs"></i> {{localize "RUNEKIN.Contest.Targets"}}</h4>
+    <ol class="contest-targets"></ol>
+  </div>
+  {{/if}}
+  {{#if description}}
+  <details class="card-description" {{#if openDescription}}open{{/if}}>
+    <summary>{{localize "RUNEKIN.Description"}}</summary>
+    {{{description}}}
+  </details>
+  {{/if}}
+  <p class="max-count" data-tooltip="{{localize "RUNEKIN.Roll.MaxHint"}}">{{localize "RUNEKIN.Roll.MaxResults"}}: {{maxResults}}</p>
+</div>

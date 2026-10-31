@@ -1,0 +1,113 @@
+<div class="runekin-sheet-body haven-body-wrap">
+  <div class="sheet-toolbar">
+    {{#if editable}}
+    <button type="button" class="mode-toggle {{#if editMode}}on{{/if}}" data-action="toggleEdit"
+            data-tooltip="{{#if editMode}}{{localize "RUNEKIN.EditModeOff"}}{{else}}{{localize "RUNEKIN.EditModeOn"}}{{/if}}">
+      <i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+      {{#if editMode}}{{localize "RUNEKIN.Editing"}}{{else}}{{localize "RUNEKIN.Locked"}}{{/if}}
+    </button>
+    {{/if}}
+  </div>
+
+  <header class="haven-header">
+    <img class="profile" src="{{actor.img}}" alt="{{actor.name}}" {{#if editMode}}data-action="editImage"{{/if}}>
+    <div class="haven-title">
+      <span class="char-kind">{{localize "TYPES.Actor.haven"}}</span>
+      <input class="char-name" type="text" name="name" value="{{actor.name}}" {{disabled locked}}>
+      <div class="haven-line">
+        <label>{{localize "RUNEKIN.Haven.Leader"}}</label>
+        <input type="text" name="system.leader" value="{{source.leader}}" {{disabled locked}}>
+      </div>
+    </div>
+    <div class="security-badge level-{{system.security}}" data-tooltip="{{localize "RUNEKIN.Haven.SecurityHint"}}">
+      <span class="sec-label">{{localize "RUNEKIN.Haven.Security"}}</span>
+      <span class="sec-value">{{#if system.overrun}}—{{else}}{{system.security}}{{/if}}</span>
+      <span class="sec-pips">{{#each securityPips as |p|}}<i class="{{#if p.on}}on{{/if}}"></i>{{/each}}</span>
+    </div>
+  </header>
+
+  <div class="haven-body">
+    <section class="haven-stats">
+      <div class="stat-box">
+        <label>{{localize "RUNEKIN.Haven.Population"}}</label>
+        <input type="number" name="system.population" value="{{source.population}}" min="0" {{disabled (or locked (not isGM))}}>
+        <div class="pop-bar"><span style="width: {{progressPct}}%"></span></div>
+        <span class="hint">{{nextLabel}}</span>
+      </div>
+      <div class="stat-box">
+        <label data-tooltip="{{localize "RUNEKIN.Haven.DefenseHint"}}">{{localize "RUNEKIN.Haven.Defense"}}</label>
+        <span class="big">{{system.totalDefense}}</span>
+        <span class="hint">{{localize "RUNEKIN.Haven.DefenseBase"}}
+          <input type="number" name="system.defense" value="{{source.defense}}" min="0" {{disabled locked}}>
+          {{#if system.buildingBonus.defense}}{{runekinSigned system.buildingBonus.defense}}{{/if}}</span>
+      </div>
+      <div class="stat-box">
+        <label>{{localize "RUNEKIN.Haven.Status"}}</label>
+        {{#if system.overrun}}<span class="status bad">{{localize "RUNEKIN.Haven.Overrun"}}</span>
+        {{else if system.isNew}}<span class="status new">{{localize "RUNEKIN.Haven.New"}}</span>
+        {{else}}<span class="status ok">{{localize "RUNEKIN.Haven.Established"}}</span>{{/if}}
+        {{#if isGM}}<a class="hint" data-action="markNew">{{#if system.isNew}}{{localize "RUNEKIN.Haven.UnmarkNew"}}{{else}}{{localize "RUNEKIN.Haven.MarkNew"}}{{/if}}</a>{{/if}}
+      </div>
+    </section>
+
+    <h3 class="section-title">{{localize "RUNEKIN.Haven.Surroundings"}}
+      {{#if cell}}<span class="hex-at">{{localize "RUNEKIN.Haven.HexAt" cell=cell}}</span>{{/if}}
+      {{#if worldMap}}<a class="title-control" data-action="viewMap" data-tooltip="{{localize "RUNEKIN.Haven.ViewMap"}}"><i class="fa-solid fa-map"></i></a>{{/if}}
+    </h3>
+    {{#if placed}}
+    <div class="surroundings">
+      <div class="hex-ring">
+        {{#each neighbours as |n|}}
+        <span class="hex-chip {{#if n.unknown}}unknown{{/if}}" style="--c: {{n.color}}">{{#if n.unknown}}?{{else}}{{n.level}}{{/if}}</span>
+        {{/each}}
+      </div>
+      <span class="surroundings-text" data-tooltip="{{projectionHint}}">{{{projection}}}</span>
+    </div>
+    {{else if worldMap}}
+    <p class="hint">{{localize "RUNEKIN.Haven.NotPlaced" scene=worldMap.name}}</p>
+    {{else}}
+    <p class="hint">{{localize "RUNEKIN.WorldMap.NoneSet"}}</p>
+    {{/if}}
+
+    <ol class="item-list building-list">
+      <li class="item-list-header">
+        <span class="name">{{localize "RUNEKIN.Haven.Buildings"}}</span>
+        <span class="col">{{localize "RUNEKIN.Building.Progress"}}</span>
+        <span class="col wide">{{localize "RUNEKIN.Building.Bonuses"}}</span>
+        <span class="controls">{{#if editMode}}<a data-action="addBuilding" data-tooltip="{{localize "RUNEKIN.Haven.AddBuilding"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</span>
+      </li>
+      {{#each buildings as |b|}}
+      <li class="item {{#if b.built}}built{{else}}building{{/if}} {{#if b.blocked}}blocked{{/if}}" data-item-id="{{b.item.id}}">
+        <a class="name" data-action="editBuilding"><img src="{{b.item.img}}" alt=""> {{b.item.name}}</a>
+        <span class="col progress-col">
+          {{#if b.built}}<i class="fa-solid fa-check" data-tooltip="{{localize "RUNEKIN.Building.Built"}}"></i>
+          {{else}}
+          {{#if @root.isGM}}<a data-action="progress" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+          <span>{{b.item.system.progress}}/{{b.item.system.cost}}</span>
+          {{#if @root.isGM}}<a data-action="progress" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+          <a data-action="projectRoll" data-tooltip="{{localize "RUNEKIN.Project.RollTip"}}"><i class="fa-solid fa-dice"></i></a>
+          {{/if}}
+        </span>
+        <span class="col wide detail">{{b.bonus}}{{#if b.amenities}}{{#if b.bonus}} · {{/if}}{{b.amenities}}{{/if}}</span>
+        <span class="controls">
+          <a data-action="editBuilding" data-tooltip="{{localize "RUNEKIN.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+          {{#if @root.editMode}}<a data-action="deleteBuilding" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </span>
+      </li>
+      {{else}}
+      <li class="empty">{{localize "RUNEKIN.Haven.NoBuildings"}}</li>
+      {{/each}}
+    </ol>
+    <p class="hint">{{localize "RUNEKIN.Haven.BuildingsHint"}}</p>
+
+    <h3 class="section-title">{{localize "RUNEKIN.Project.Projects"}}</h3>
+    {{> "systems/runekin/templates/actor/parts/projects.hbs" projects=projects editable=editable}}
+
+    <h3 class="section-title">{{localize "RUNEKIN.Description"}}</h3>
+    {{formInput fields.description value=source.description enriched=enrichedDescription toggled=true name="system.description" disabled=locked}}
+    {{#if isGM}}
+    <h3 class="section-title">{{localize "RUNEKIN.Haven.Notes"}}</h3>
+    {{formInput fields.notes value=source.notes enriched=enrichedNotes toggled=true name="system.notes" disabled=locked}}
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,1639 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:ital,wght@0,400;0,600;1,400&display=swap");
+
+/* ==========================================================================
+   Runekin TTRPG — parchment & crimson, after the rulebook
+   ========================================================================== */
+
+.runekin.sheet,
+.runekin-card,
+#runekin-pressure,
+#runekin-calendar,
+#runekin-hud,
+#runekin-danger-paint,
+.runekin-roll-dialog {
+  --rk-parchment: #f3ecd8;
+  --rk-parchment-dark: #e4d9bb;
+  --rk-ink: #2b2118;
+  --rk-ink-soft: #6b5a48;
+  --rk-crimson: #b3191f;
+  --rk-crimson-dark: #6e1013;
+  --rk-gold: #c8a95a;
+  --rk-row: #e2e6c4;
+  --rk-success: #2f7d32;
+  --rk-fail: #a3261c;
+  --rk-radius: 6px;
+}
+
+/* ---------- Sheet shell ---------- */
+
+.runekin.sheet .window-content {
+  background: var(--rk-parchment);
+  color: var(--rk-ink);
+  padding: 0;
+}
+.runekin.sheet .runekin-sheet-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: "Signika", sans-serif;
+}
+.runekin.sheet input,
+.runekin.sheet select {
+  color: var(--rk-ink);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--rk-gold);
+}
+.runekin.sheet input[type="number"] { width: 3.2em; text-align: center; }
+.runekin.sheet .hint { color: var(--rk-ink-soft); font-size: 0.85em; font-style: italic; margin: 0.25rem 0; }
+
+.runekin.sheet .sheet-header {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-bottom: 3px solid var(--rk-crimson);
+  background: linear-gradient(180deg, var(--rk-parchment-dark), var(--rk-parchment));
+}
+.runekin.sheet .sheet-header .profile {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border: 2px solid var(--rk-gold);
+  border-radius: var(--rk-radius);
+  cursor: pointer;
+  flex: none;
+}
+.runekin.sheet .header-fields { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.runekin.sheet .actor-name {
+  font-family: "Modesto Condensed", "Signika", serif;
+  font-size: 1.9rem;
+  height: auto;
+  color: var(--rk-crimson-dark);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rk-gold);
+}
+.runekin.sheet .header-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; }
+.runekin.sheet .header-row .form-group { display: flex; align-items: center; gap: 0.35rem; margin: 0; }
+.runekin.sheet .header-row label { font-weight: bold; font-size: 0.85em; text-transform: uppercase; color: var(--rk-ink-soft); }
+.runekin.sheet .header-row .readonly { font-weight: bold; min-width: 2em; text-align: center; }
+.runekin.sheet .header-actions { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.runekin.sheet .header-actions button {
+  flex: none;
+  width: auto;
+  padding: 0 0.6rem;
+  line-height: 26px;
+  background: var(--rk-crimson);
+  color: #fff;
+  border: none;
+  border-radius: var(--rk-radius);
+}
+.runekin.sheet .header-actions button:hover { background: var(--rk-crimson-dark); }
+.runekin.sheet .level-ready { color: var(--rk-crimson); font-weight: bold; }
+.runekin.sheet .partners { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.runekin.sheet .partner-link { display: inline-flex; gap: 0.3rem; align-items: center; }
+.runekin.sheet .partner-link img { width: 24px; height: 24px; border: none; border-radius: 50%; }
+
+/* ---------- Form banner on Runekin ---------- */
+
+.runekin.sheet .form-banner { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.runekin.sheet .form-name { font-weight: bold; }
+.stage-chip {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #fff;
+  background: #7d7d7d;
+}
+.stage-chip.stage-baby { background: #8a7f6a; }
+.stage-chip.stage-rookie { background: #3b7f4a; }
+.stage-chip.stage-champion { background: #2d6a9f; }
+.stage-chip.stage-ultimate { background: #7a3fa0; }
+.stage-chip.stage-mega { background: var(--rk-crimson); }
+
+/* ---------- Resources ---------- */
+
+.runekin.sheet .resources {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+.runekin.sheet .resource,
+.runekin.sheet .stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--rk-gold);
+  border-radius: var(--rk-radius);
+}
+.runekin.sheet .resource label,
+.runekin.sheet .stat label { font-size: 0.75em; text-transform: uppercase; font-weight: bold; color: var(--rk-ink-soft); }
+.runekin.sheet .resource-value { display: flex; align-items: center; gap: 0.2rem; }
+.runekin.sheet .resource-value input { border: none; background: transparent; font-size: 1.2em; font-weight: bold; }
+.runekin.sheet .resource .max, .runekin.sheet .stat-value { font-size: 1.2em; font-weight: bold; }
+.runekin.sheet .resource.health { border-color: var(--rk-crimson); }
+.runekin.sheet .resource.energy { border-color: #2d6a9f; }
+.runekin.sheet .resource.hype { border-color: #c87f0a; }
+.runekin.sheet .status-banner {
+  margin: 0 0.75rem 0.25rem;
+  text-align: center;
+  background: var(--rk-crimson);
+  color: #fff;
+  font-weight: bold;
+  border-radius: var(--rk-radius);
+}
+
+/* ---------- Tabs ---------- */
+
+.runekin.sheet .sheet-tabs {
+  display: flex;
+  gap: 0;
+  margin: 0 0.75rem;
+  border-bottom: 2px solid var(--rk-gold);
+}
+.runekin.sheet .sheet-tabs .item {
+  flex: 1;
+  text-align: center;
+  padding: 0.35rem 0;
+  color: var(--rk-ink-soft);
+  font-weight: bold;
+}
+.runekin.sheet .sheet-tabs .item.active {
+  color: var(--rk-crimson);
+  border-bottom: 3px solid var(--rk-crimson);
+  margin-bottom: -2px;
+}
+.runekin.sheet .sheet-content { flex: 1; overflow: hidden; position: relative; }
+.runekin.sheet .tab { display: none; height: 100%; overflow-y: auto; padding: 0.75rem; }
+.runekin.sheet .tab.active { display: block; }
+
+/* ---------- Attributes & skills ---------- */
+
+.runekin.sheet .attribute-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.runekin.sheet .attribute-block {
+  border: 1px solid var(--rk-gold);
+  border-radius: var(--rk-radius);
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.runekin.sheet .attribute-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--rk-crimson);
+  color: #fff;
+}
+.runekin.sheet .attribute-header a { color: #fff; font-weight: bold; flex: 1; font-size: 1.05em; }
+.runekin.sheet .attribute-header input { background: #fff; }
+.runekin.sheet .attribute-header .total { font-weight: bold; }
+.runekin.sheet .bonus { color: var(--rk-success); font-weight: bold; font-size: 0.9em; }
+.runekin.sheet .attribute-header .bonus { color: #ffe9a8; }
+.runekin.sheet .skill-points { margin: 0.25rem 0.5rem 0; font-size: 0.8em; color: var(--rk-ink-soft); }
+.runekin.sheet .skill-points.over { color: var(--rk-fail); font-weight: bold; }
+.runekin.sheet .skill-list { list-style: none; margin: 0; padding: 0.25rem 0.5rem 0.5rem; }
+.runekin.sheet .skill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.25rem;
+  border-radius: 4px;
+}
+.runekin.sheet .skill:nth-child(odd) { background: var(--rk-row); }
+.runekin.sheet .skill-name { flex: 1; }
+.runekin.sheet .roll-link:hover { color: var(--rk-crimson); text-shadow: none; }
+.runekin.sheet .skill .pool {
+  min-width: 3.2em;
+  text-align: right;
+  font-family: monospace;
+  color: var(--rk-crimson-dark);
+  font-weight: bold;
+}
+
+.runekin.sheet .section-title {
+  margin: 1rem 0 0.4rem;
+  color: var(--rk-crimson-dark);
+  border-bottom: 1px solid var(--rk-gold);
+  font-family: "Modesto Condensed", serif;
+  font-size: 1.3em;
+}
+.runekin.sheet .affinity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.35rem; }
+.runekin.sheet .affinity { display: flex; flex-direction: column; padding: 0.25rem; border-radius: 4px; border-left: 4px solid transparent; }
+.runekin.sheet .affinity label { font-size: 0.8em; font-weight: bold; }
+.runekin.sheet .affinity.resistant { border-left-color: #2d6a9f; }
+.runekin.sheet .affinity.weak { border-left-color: var(--rk-fail); }
+.runekin.sheet .affinity.immune { border-left-color: #555; }
+.runekin.sheet .affinity.absorbant { border-left-color: var(--rk-success); }
+.runekin.sheet .affinity .resolved { font-size: 0.75em; color: var(--rk-ink-soft); }
+
+/* ---------- Item lists ---------- */
+
+.runekin.sheet .item-list { list-style: none; margin: 0; padding: 0; }
+.runekin.sheet .item-list > li {
+  display: grid;
+  grid-template-columns: 1fr 7rem 4rem 4rem 4.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.4rem;
+  border-bottom: 1px solid var(--rk-parchment-dark);
+}
+.runekin.sheet .item-list .item-list-header {
+  background: var(--rk-crimson);
+  color: #fff;
+  font-weight: bold;
+  border-radius: var(--rk-radius) var(--rk-radius) 0 0;
+}
+.runekin.sheet .item-list .item-list-header a { color: #fff; }
+.runekin.sheet .item-list .name { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.runekin.sheet .item-list .name img { width: 28px; height: 28px; border: none; flex: none; }
+.runekin.sheet .item-list .col { text-align: center; font-size: 0.9em; }
+.runekin.sheet .item-list .controls { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.runekin.sheet .item-list .empty { display: block; font-style: italic; color: var(--rk-ink-soft); }
+.runekin.sheet .item-list .item.equipped { background: rgba(200, 169, 90, 0.2); }
+.runekin.sheet .item-list .item.active { background: rgba(179, 25, 31, 0.12); font-weight: bold; }
+.runekin.sheet .item-list .item.locked { opacity: 0.55; }
+.runekin.sheet .item-list .active-tag { color: var(--rk-crimson); }
+.runekin.sheet .coins { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+
+/* ---------- Biography & description editors ---------- */
+
+.runekin.sheet .tab.bio prose-mirror,
+.runekin.sheet .item-body prose-mirror { min-height: 260px; background: rgba(255, 255, 255, 0.4); }
+
+/* ---------- Item sheet ---------- */
+
+.runekin.sheet.item .sheet-header .profile { width: 72px; height: 72px; }
+.runekin.sheet.item .item-type { margin: 0; color: var(--rk-ink-soft); text-transform: uppercase; font-size: 0.8em; }
+.runekin.sheet.item .item-body { flex: 1; overflow-y: auto; padding: 0.75rem; }
+.runekin.sheet .grid-2, .runekin.sheet .grid-3, .runekin.sheet .grid-4 { display: grid; gap: 0.4rem 0.75rem; }
+.runekin.sheet .grid-2 { grid-template-columns: 1fr 1fr; }
+.runekin.sheet .grid-3 { grid-template-columns: repeat(3, 1fr); }
+.runekin.sheet .grid-4 { grid-template-columns: repeat(4, 1fr); }
+.runekin.sheet .item-body .form-group { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.runekin.sheet .item-body .form-group label { flex: 1; font-weight: bold; font-size: 0.9em; }
+.runekin.sheet .item-body .form-group.stacked { flex-direction: column; align-items: stretch; text-align: center; }
+.runekin.sheet .item-body .form-group.wide { grid-column: 1 / -1; }
+.runekin.sheet .item-body .form-group.wide input { flex: 2; }
+
+/* ---------- Chat cards ---------- */
+
+.runekin-card {
+  color: var(--rk-ink);
+  background: var(--rk-parchment);
+  border: 1px solid var(--rk-gold);
+  border-top: 4px solid var(--rk-crimson);
+  border-radius: var(--rk-radius);
+  padding: 0.5rem;
+}
+.runekin-card h3 { margin: 0; border: none; color: var(--rk-crimson-dark); font-size: 1.15em; }
+.runekin-card .card-header { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.4rem; }
+.runekin-card .card-header img { border: none; }
+.runekin-card .tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.runekin-card .tags span { background: var(--rk-row); padding: 0 0.4rem; border-radius: 999px; font-size: 0.8em; }
+.runekin-card .dice-pool { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.35rem 0; }
+.runekin-card .die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 5px;
+  background: #ddd3bb;
+  color: var(--rk-ink-soft);
+  font-weight: bold;
+}
+.runekin-card .die.success { background: var(--rk-crimson); color: #fff; }
+.runekin-card .die.max { box-shadow: 0 0 0 2px var(--rk-gold); }
+.runekin-card .no-dice { font-style: italic; color: var(--rk-ink-soft); }
+.runekin-card .summary { display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+.runekin-card .summary .successes strong { font-size: 1.6em; color: var(--rk-crimson-dark); }
+.runekin-card .summary .pool, .runekin-card .summary .tv { color: var(--rk-ink-soft); font-family: monospace; }
+.runekin-card .outcome { margin: 0.35rem 0 0; text-align: center; font-weight: bold; padding: 0.2rem; border-radius: 4px; }
+.runekin-card.outcome-fantastic .outcome { background: var(--rk-gold); color: var(--rk-ink); }
+.runekin-card.outcome-success .outcome { background: var(--rk-success); color: #fff; }
+.runekin-card.outcome-cost .outcome { background: #c87f0a; color: #fff; }
+.runekin-card.outcome-failure .outcome { background: var(--rk-fail); color: #fff; }
+.runekin-card .pressure-note { color: var(--rk-fail); font-weight: bold; margin: 0.3rem 0 0; }
+.runekin-card .note { margin: 0.25rem 0 0; font-style: italic; }
+.runekin-card .damage { margin-top: 0.4rem; border-top: 1px dashed var(--rk-gold); padding-top: 0.3rem; }
+.runekin-card .damage button { background: var(--rk-crimson); color: #fff; border: none; }
+.runekin-card .max-count { margin: 0.3rem 0 0; font-size: 0.75em; color: var(--rk-ink-soft); text-align: right; }
+
+/* ---------- Roll dialog ---------- */
+
+.runekin-roll-dialog .pool-summary { font-weight: bold; }
+.runekin-roll-dialog .form-group { display: flex; gap: 0.5rem; align-items: center; }
+.runekin-roll-dialog .form-group label { flex: 1; }
+
+/* ---------- Pressure tracker ---------- */
+
+#runekin-pressure {
+  position: fixed;
+  left: 15px;
+  bottom: 230px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(20, 10, 10, 0.85);
+  color: #f3ecd8;
+  border: 1px solid var(--rk-crimson);
+  border-radius: var(--rk-radius);
+  font-family: "Signika", sans-serif;
+  pointer-events: all;
+}
+#runekin-pressure .label { text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.05em; }
+#runekin-pressure .value { font-size: 1.4em; font-weight: bold; min-width: 1.5em; text-align: center; color: #ff6b6b; }
+#runekin-pressure button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  line-height: 20px;
+  font-size: 0.7em;
+  background: transparent;
+  color: #f3ecd8;
+  border: 1px solid #6b5a48;
+}
+#runekin-pressure button:hover { border-color: var(--rk-crimson); color: #fff; }
+
+/* ==========================================================================
+   Partnership sheet (v0.2)
+   ========================================================================== */
+
+.runekin.sheet .sheet-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem 0;
+}
+.runekin.sheet .small-btn,
+.runekin.sheet .mode-toggle {
+  flex: none;
+  width: auto;
+  padding: 0 0.6rem;
+  line-height: 24px;
+  font-size: 0.85em;
+  background: var(--rk-crimson);
+  color: #fff;
+  border: none;
+  border-radius: var(--rk-radius);
+}
+.runekin.sheet .small-btn:hover { background: var(--rk-crimson-dark); }
+.runekin.sheet .small-btn.ghost { background: transparent; color: var(--rk-crimson-dark); border: 1px solid var(--rk-crimson); }
+.runekin.sheet .mode-toggle { background: #5f5244; }
+.runekin.sheet .mode-toggle.on { background: #c87f0a; }
+
+.runekin.sheet .char-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 3px solid var(--rk-crimson);
+}
+.runekin.sheet .char-card {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border: 1px solid var(--rk-gold);
+  border-radius: var(--rk-radius);
+  background: linear-gradient(180deg, var(--rk-parchment-dark), var(--rk-parchment));
+}
+.runekin.sheet .char-card.runekin { border-left: 4px solid #2d6a9f; }
+.runekin.sheet .char-card.tamer { border-left: 4px solid var(--rk-crimson); }
+.runekin.sheet .char-card.empty-partner { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.runekin.sheet .char-card .profile {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  flex: none;
+  border: 2px solid var(--rk-gold);
+  border-radius: var(--rk-radius);
+}
+.runekin.sheet .char-card .profile[data-action] { cursor: pointer; }
+.runekin.sheet .char-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.runekin.sheet .char-title { display: flex; flex-direction: column; }
+.runekin.sheet .char-kind { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rk-ink-soft); }
+.runekin.sheet .char-name {
+  font-family: "Modesto Condensed", "Signika", serif;
+  font-size: 1.5rem;
+  height: auto;
+  color: var(--rk-crimson-dark);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rk-gold);
+}
+.runekin.sheet .char-line { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; font-size: 0.9em; }
+.runekin.sheet .char-line label { font-weight: bold; font-size: 0.8em; text-transform: uppercase; color: var(--rk-ink-soft); }
+.runekin.sheet .archetype-chip { font-weight: bold; color: var(--rk-crimson-dark); }
+.runekin.sheet .char-card .resources { grid-template-columns: repeat(5, 1fr); padding: 0; gap: 0.3rem; }
+.runekin.sheet .char-card .resource-value input { width: 2.4em; font-size: 1.05em; }
+.runekin.sheet .char-card .resource .max { font-size: 0.85em; }
+.runekin.sheet .char-actions { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+.runekin.sheet .status-chip { background: var(--rk-crimson); color: #fff; padding: 0 0.5rem; border-radius: 999px; font-size: 0.8em; font-weight: bold; }
+
+/* Locked (play) mode: disabled inputs read as plain text. */
+.runekin.sheet input:disabled,
+.runekin.sheet select:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--rk-ink);
+  opacity: 1;
+  cursor: default;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.runekin.sheet.edit-mode .char-cards { background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(200, 127, 10, 0.06) 12px 24px); }
+
+.runekin.sheet .item-group + .item-group { margin-top: 1rem; }
+.runekin.sheet .item-group > .section-title { margin-top: 0; }
+.runekin.sheet .granted { color: var(--rk-gold); font-size: 0.8em; }
+.runekin.sheet .archetype-list { margin-bottom: 0.6rem; }
+
+/* Archetype item: ability grants */
+.runekin.sheet .grant-list { list-style: none; margin: 0; padding: 0.4rem; border: 2px dashed var(--rk-gold); border-radius: var(--rk-radius); min-height: 3rem; }
+.runekin.sheet .grant { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
+.runekin.sheet .grant-name { flex: 1; display: flex; align-items: center; gap: 0.4rem; }
+.runekin.sheet .grant-name img { width: 24px; height: 24px; border: none; }
+.runekin.sheet .grant.missing .grant-name { color: var(--rk-fail); text-decoration: line-through; }
+.runekin.sheet .grant-list .empty { font-style: italic; color: var(--rk-ink-soft); }
+
+/* Contested tests in chat */
+.runekin-card .contest { margin-top: 0.4rem; border-top: 1px dashed var(--rk-gold); padding-top: 0.3rem; }
+.runekin-card .contest h4 { margin: 0 0 0.25rem; font-size: 0.9em; color: var(--rk-crimson-dark); border: none; }
+.runekin-card .contest-targets { list-style: none; margin: 0; padding: 0; }
+.runekin-card .contest-target {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0.1rem 0.4rem;
+  align-items: center;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--rk-parchment-dark);
+}
+.runekin-card .contest-target img { width: 28px; height: 28px; border: none; grid-row: span 2; }
+.runekin-card .contest-target .target-name { font-weight: bold; }
+.runekin-card .contest-target .target-body { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9em; }
+.runekin-card .contest-target button { background: var(--rk-crimson); color: #fff; border: none; line-height: 22px; }
+.runekin-card .contest-target .awaiting { font-style: italic; color: var(--rk-ink-soft); }
+.runekin-card .verdict { font-weight: bold; }
+.runekin-card .verdict.winner-attacker { color: var(--rk-success); }
+.runekin-card .verdict.winner-defender { color: var(--rk-fail); }
+.runekin-card.opposed-card { border-top-color: #2d6a9f; }
+.runekin-card.opposed-card .verdict { background: var(--rk-row); }
+.runekin-roll-dialog .target-summary { color: var(--rk-crimson-dark); font-weight: bold; }
+
+/* ==========================================================================
+   Compact layout (v0.2.1)
+   ========================================================================== */
+
+/* Header cards: smaller portrait, stats as a single row of pills */
+.runekin.sheet .char-cards { gap: 0.5rem; padding: 0.4rem 0.75rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.runekin.sheet .char-card { gap: 0.5rem; padding: 0.4rem; }
+.runekin.sheet .char-card .profile { width: 60px; height: 60px; }
+.runekin.sheet .char-main { gap: 0.2rem; }
+.runekin.sheet .char-name { font-size: 1.25rem; }
+.runekin.sheet .char-line { gap: 0.3rem; font-size: 0.85em; }
+.runekin.sheet .char-line input[type="number"] { width: 2.2em; }
+.runekin.sheet .char-card .resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+}
+.runekin.sheet .char-card .resource,
+.runekin.sheet .char-card .stat {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  white-space: nowrap;
+}
+.runekin.sheet .char-card .resource label,
+.runekin.sheet .char-card .stat label { font-size: 0.68em; letter-spacing: 0.02em; }
+.runekin.sheet .char-card .resource-value { gap: 0.1rem; flex-wrap: nowrap; }
+.runekin.sheet .char-card .resource-value input { width: 2em; height: 1.4em; padding: 0; font-size: 1em; }
+.runekin.sheet .char-card .resource .max { font-size: 0.85em; white-space: nowrap; }
+.runekin.sheet .char-card .stat-value { font-size: 1em; }
+.runekin.sheet .char-actions { gap: 0.25rem; }
+.runekin.sheet .char-actions .small-btn { line-height: 20px; font-size: 0.78em; }
+
+/* Stat tables: all four Attributes side by side, tight skill rows */
+.runekin.sheet .tab { padding: 0.5rem 0.75rem; }
+.runekin.sheet .attribute-grid {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.4rem;
+}
+.runekin.sheet .attribute-header { gap: 0.25rem; padding: 0.2rem 0.4rem; }
+.runekin.sheet .attribute-header a { font-size: 0.95em; }
+.runekin.sheet .attribute-header input[type="number"] { width: 1.9em; height: 1.4em; padding: 0; }
+.runekin.sheet .attribute-header .bonus { font-size: 0.8em; }
+.runekin.sheet .attribute-header .total { font-size: 0.9em; white-space: nowrap; }
+.runekin.sheet .skill-points { margin: 0.15rem 0.4rem 0; font-size: 0.72em; }
+.runekin.sheet .skill-list { padding: 0.15rem 0.3rem 0.3rem; }
+.runekin.sheet .skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 0.2rem;
+  padding: 0.05rem 0.2rem;
+  font-size: 0.9em;
+}
+.runekin.sheet .skill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.runekin.sheet .skill input[type="number"] { width: 1.8em; height: 1.35em; padding: 0; }
+.runekin.sheet .skill .bonus { font-size: 0.8em; }
+.runekin.sheet .skill .pool { min-width: 0; font-size: 0.85em; }
+.runekin.sheet .skill { display: flex; align-items: center; }
+.runekin.sheet .skill .skill-name { flex: 1; min-width: 0; }
+.runekin.sheet .skill input[type="number"],
+.runekin.sheet .skill .bonus,
+.runekin.sheet .skill .pool { flex: none; }
+.runekin.sheet .skill .pool { width: 2.6em; text-align: right; }
+.runekin.sheet .char-card .resource-value input { width: 1.6em; text-align: right; }
+.runekin.sheet .char-card .resource .max { margin-left: 0.1rem; }
+.runekin.sheet .skill .bonus { width: 1.7em; text-align: center; }
+.runekin.sheet .skill .bonus { width: 1.4em; }
+.runekin.sheet .skill .pool { width: 2.3em; }
+.runekin.sheet .skill-name { white-space: normal; overflow: visible; line-height: 1.15; }
+
+/* Affinities: show only the winning value, tagged with where it comes from */
+.runekin.sheet .affinity-value { display: flex; align-items: center; gap: 0.3rem; font-weight: bold; }
+.runekin.sheet .affinity.normal .affinity-value { font-weight: normal; color: var(--rk-ink-soft); }
+.runekin.sheet .affinity-source {
+  font-size: 0.68em;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--rk-ink-soft);
+}
+.runekin.sheet .affinity-source.source-form { background: #2d6a9f; }
+.runekin.sheet .affinity-source.source-gear { background: #c87f0a; }
+
+/* ==========================================================================
+   Compact lists (v0.2.3)
+   ========================================================================== */
+
+/* Tamer and Runekin lists side by side when the sheet is wide enough */
+.runekin.sheet .tab.abilities.active,
+.runekin.sheet .tab.gear.active,
+.runekin.sheet .tab.affinities.active,
+.runekin.sheet .tab.bio.active {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 0.6rem;
+  align-content: start;
+}
+.runekin.sheet .item-group + .item-group { margin-top: 0; }
+.runekin.sheet .item-group > .section-title { margin: 0 0 0.25rem; font-size: 1.1em; }
+
+/* Tighter rows: name takes the slack, the rest are narrow fixed columns */
+.runekin.sheet .item-list > li {
+  grid-template-columns: minmax(0, 1fr) 5.2rem 2.4rem 2.6rem 3.4rem;
+  gap: 0.25rem;
+  padding: 0.12rem 0.3rem;
+  font-size: 0.9em;
+}
+.runekin.sheet .item-list .item-list-header { font-size: 0.8em; padding: 0.15rem 0.3rem; }
+.runekin.sheet .item-list .item-list-header .col { font-size: 1em; }
+.runekin.sheet .item-list .name { gap: 0.3rem; }
+.runekin.sheet .item-list .name img { width: 22px; height: 22px; }
+.runekin.sheet .item-list .item .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.runekin.sheet .item-list .col { font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.runekin.sheet .item-list .controls { gap: 0.35rem; font-size: 0.85em; }
+.runekin.sheet .item-list .empty { padding: 0.3rem; font-size: 0.85em; }
+.runekin.sheet .archetype-list > li { grid-template-columns: minmax(0, 1fr) auto; }
+.runekin.sheet .archetype-list { margin-bottom: 0.35rem; }
+.runekin.sheet .form-list .stage-chip { font-size: 0.75em; padding: 0 0.35rem; }
+.runekin.sheet .coins { margin-bottom: 0.3rem; font-size: 0.9em; }
+.runekin.sheet .coins input { width: 4em; }
+.runekin.sheet .tab > .hint { margin-top: 0.4rem; font-size: 0.8em; }
+.runekin.sheet .item-list > li { grid-template-columns: minmax(0, 1fr) 5.2rem 3rem 2.8rem 2.9rem; }
+.runekin.sheet .archetype-list > li { grid-template-columns: minmax(0, 1fr) auto; }
+.runekin.sheet .item-list .col { text-overflow: clip; }
+
+/* Item sheet lock toggle */
+.runekin.sheet.item .sheet-header { align-items: flex-start; }
+.runekin.sheet.item .sheet-header .mode-toggle { align-self: flex-start; }
+.runekin.sheet.item .grant-list { border-style: solid; }
+.runekin.sheet.item.edit-mode .grant-list { border-style: dashed; }
+.runekin.sheet.item.edit-mode .sheet-header { background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(200, 127, 10, 0.06) 12px 24px), linear-gradient(180deg, var(--rk-parchment-dark), var(--rk-parchment)); }
+
+/* Collapsible Tamer / Runekin sections (v0.2.4) */
+.runekin.sheet .section-title.collapsible {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  user-select: none;
+}
+.runekin.sheet .section-title.collapsible:hover { color: var(--rk-crimson); }
+.runekin.sheet .section-title .caret { font-size: 0.7em; transition: transform 120ms ease; }
+.runekin.sheet .collapsible-group.collapsed .caret { transform: rotate(-90deg); }
+.runekin.sheet .collapsible-group.collapsed .section-body { display: none; }
+.runekin.sheet .collapsible-group.collapsed .section-title { opacity: 0.75; }
+.runekin.sheet .sheet-tabs .item { padding: 0.3rem 0; font-size: 0.95em; }
+
+/* ==========================================================================
+   Fixed-width actor sheet (v0.2.5)
+   Attributes always 2 x 2; lists and affinities stack Tamer above Runekin.
+   ========================================================================== */
+.runekin.sheet.partnership { min-width: 600px; max-width: 700px; }
+.runekin.sheet .attribute-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.runekin.sheet .tab.abilities.active,
+.runekin.sheet .tab.gear.active,
+.runekin.sheet .tab.affinities.active,
+.runekin.sheet .tab.bio.active { grid-template-columns: minmax(0, 1fr); }
+.runekin.sheet .char-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.runekin.sheet .tab.bio .collapsible-group.collapsed prose-mirror { display: none; }
+.runekin.sheet .char-card .profile { width: 50px; height: 50px; }
+.runekin.sheet .char-card .resources { gap: 0.2rem; }
+.runekin.sheet .char-card .resource,
+.runekin.sheet .char-card .stat { padding: 0.05rem 0.3rem; gap: 0.2rem; }
+.runekin.sheet .char-card .resource-value input { width: 1.5em; }
+
+/* Over-budget skill warning under an Attribute (v0.2.8) */
+.runekin.sheet .attribute-block:has(.skill-warning) { border-color: var(--rk-fail); }
+.runekin.sheet .skill-warning {
+  margin: 0 0.3rem 0.3rem;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.78em;
+  line-height: 1.25;
+  color: #fff;
+  background: var(--rk-fail);
+  border-radius: 4px;
+}
+.runekin.sheet .skill-warning i { margin-right: 0.2rem; }
+
+/* ==========================================================================
+   Form abilities (v0.3.0)
+   ========================================================================== */
+
+/* Actor sheet: Forms tab */
+.runekin.sheet .lineage { margin: 0 0 0.35rem; font-size: 0.85em; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.runekin.sheet .lineage-label { font-weight: bold; text-transform: uppercase; font-size: 0.8em; color: var(--rk-ink-soft); }
+.runekin.sheet .lineage .current { font-weight: bold; color: var(--rk-crimson-dark); }
+.runekin.sheet .lineage i { font-size: 0.75em; color: var(--rk-ink-soft); }
+.runekin.sheet .form-list .item.in-line { background: rgba(45, 106, 159, 0.08); }
+.runekin.sheet .form-list .form-slots {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0 0 0.15rem 1.75rem;
+}
+.runekin.sheet .slot-chip {
+  font-size: 0.75em;
+  font-weight: normal;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  border: 1px dashed var(--rk-gold);
+  color: var(--rk-ink-soft);
+  white-space: nowrap;
+}
+.runekin.sheet .slot-chip b { font-weight: bold; margin-right: 0.15rem; }
+.runekin.sheet .slot-chip.reached { border-style: solid; color: var(--rk-ink); }
+.runekin.sheet .slot-chip.granted { border: 1px solid #2d6a9f; background: #2d6a9f; color: #fff; }
+
+/* Actor sheet: Abilities tab */
+.runekin.sheet .form-tag {
+  flex: none;
+  font-size: 0.7em;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(45, 106, 159, 0.15);
+  color: #2d6a9f;
+  font-weight: bold;
+}
+.runekin.sheet .form-tag.current { background: #2d6a9f; color: #fff; }
+
+/* Item sheet: Form slots */
+.runekin.sheet .slot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.runekin.sheet .slot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--rk-gold);
+  border-radius: var(--rk-radius);
+  background: rgba(255, 255, 255, 0.35);
+}
+.runekin.sheet.item.edit-mode .slot:not(.filled) { border-style: dashed; }
+.runekin.sheet .slot.drag-over { background: rgba(45, 106, 159, 0.15); border-color: #2d6a9f; }
+.runekin.sheet .slot-level { flex: none; width: 3em; font-weight: bold; color: var(--rk-crimson-dark); }
+.runekin.sheet .slot-name { flex: 1; display: flex; align-items: center; gap: 0.35rem; }
+.runekin.sheet .slot-name img { width: 22px; height: 22px; border: none; }
+.runekin.sheet .slot-empty { flex: 1; font-style: italic; color: var(--rk-ink-soft); font-size: 0.9em; }
+.runekin.sheet .slot.missing .slot-name { color: var(--rk-fail); text-decoration: line-through; }
+.runekin.sheet .slot-list.orphans .slot { opacity: 0.7; }
+.runekin.sheet .warning-text { color: var(--rk-fail); font-style: normal; }
+
+/* ==========================================================================
+   Gear sections (v0.3.1)
+   ========================================================================== */
+.runekin.sheet .gear-list + .gear-list { margin-top: 0.4rem; }
+.runekin.sheet .item-list > li.gear-sub {
+  display: block;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rk-ink-soft);
+  background: var(--rk-parchment-dark);
+  border-bottom: none;
+}
+.runekin.sheet .item-list .col.detail { font-size: 0.75em; color: var(--rk-ink-soft); text-overflow: ellipsis; }
+.runekin.sheet .item-list > li.empty { padding: 0.15rem 0.5rem; font-size: 0.8em; }
+.runekin.sheet .sub-title { margin: 0.4rem 0 0.2rem; font-size: 0.85em; color: var(--rk-ink-soft); border: none; text-transform: uppercase; }
+.runekin-card .card-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+.runekin-card .card-buttons button { flex: 1; background: var(--rk-crimson); color: #fff; border: none; line-height: 24px; }
+
+/* Etch total on the Runes header (v0.3.4) */
+.runekin.sheet .etch-total { font-weight: normal; font-size: 0.9em; opacity: 0.9; text-transform: none; }
+
+/* Form size and appearance fields (v0.3.5) */
+.runekin.sheet .size-chip {
+  font-size: 0.75em;
+  font-weight: bold;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--rk-parchment-dark);
+  color: var(--rk-ink);
+  white-space: nowrap;
+}
+.runekin.sheet .item-body .form-group.file-row { margin-top: 0.3rem; }
+.runekin.sheet .item-body .form-group.file-row label { flex: 0 0 9rem; }
+.runekin.sheet .item-body .form-group.file-row file-picker { flex: 1; }
+
+/* Area colour swatch (v0.4.1) */
+.runekin.sheet .area-swatch {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  vertical-align: -0.1em;
+}
+
+/* ==========================================================================
+   Encounters (v0.5.0)
+   ========================================================================== */
+
+/* Tracker */
+#runekin-pressure { flex-direction: column; align-items: stretch; gap: 0.2rem; }
+#runekin-pressure .pressure-line,
+#runekin-pressure .encounter-line { display: flex; align-items: center; gap: 0.35rem; }
+#runekin-pressure .encounter-line { border-top: 1px solid #6b5a48; padding-top: 0.2rem; font-size: 0.8em; max-width: 320px; }
+#runekin-pressure .enc-name { font-weight: bold; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#runekin-pressure .enc-next { flex: 1; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* GM card */
+.runekin-card.encounter-card { border-top-color: #6e1013; }
+.runekin-card .enc-threshold { border-top: 1px dashed var(--rk-gold); padding-top: 0.3rem; margin-top: 0.3rem; }
+.runekin-card .enc-threshold h4 { margin: 0 0 0.2rem; border: none; display: flex; align-items: center; gap: 0.4rem; }
+.runekin-card .enc-pressure {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: var(--rk-crimson); color: #fff; font-size: 0.85em;
+}
+.runekin-card .enc-effects { list-style: none; margin: 0; padding: 0; }
+.runekin-card .enc-effects li { display: flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0; }
+.runekin-card .enc-effects li span { flex: 1; font-size: 0.9em; }
+.runekin-card .enc-effects button { flex: none; width: auto; line-height: 22px; padding: 0 0.6rem; background: var(--rk-crimson); color: #fff; border: none; }
+.runekin-card .enc-effects button.used { background: #6b8e6b; }
+.runekin-card .enc-announce { margin-top: 0.3rem; line-height: 22px; background: transparent; border: 1px solid var(--rk-crimson); color: var(--rk-crimson-dark); }
+
+/* Encounter item sheet */
+.runekin.sheet .encounter-attach { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.runekin.sheet .encounter-attach .attached { font-weight: bold; color: var(--rk-success); }
+.runekin.sheet .section-title .title-control { float: right; font-size: 0.8em; }
+.runekin.sheet .threshold {
+  border: 1px solid var(--rk-gold);
+  border-left: 4px solid var(--rk-crimson);
+  border-radius: var(--rk-radius);
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+.runekin.sheet .threshold.met { border-left-color: #6b8e6b; }
+.runekin.sheet .threshold-header { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem; }
+.runekin.sheet .pressure-badge { display: flex; align-items: center; gap: 0.2rem; color: var(--rk-crimson-dark); font-weight: bold; }
+.runekin.sheet .pressure-badge input { width: 2.6em; font-weight: bold; }
+.runekin.sheet .threshold-name { flex: 1; font-weight: bold; }
+.runekin.sheet .met-tag { font-size: 0.75em; background: #6b8e6b; color: #fff; padding: 0 0.4rem; border-radius: 999px; }
+.runekin.sheet .threshold textarea { width: 100%; resize: vertical; font-size: 0.9em; }
+.runekin.sheet .effect-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.runekin.sheet .effect { padding: 0.25rem; border-radius: 4px; background: var(--rk-row); }
+.runekin.sheet .effect-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.runekin.sheet .effect-row + .effect-row { margin-top: 0.2rem; }
+.runekin.sheet .effect-row select { width: auto; flex: 1; }
+.runekin.sheet .effect-row label { display: flex; align-items: center; gap: 0.2rem; font-size: 0.85em; }
+.runekin.sheet .effect-row input[type="number"] { width: 3em; }
+.runekin.sheet .effect-row input.wide { flex: 1; }
+.runekin.sheet .ref-slot {
+  flex: 1;
+  display: flex; align-items: center; gap: 0.4rem;
+  min-height: 1.6em; padding: 0 0.4rem;
+  border: 1px dashed var(--rk-gold); border-radius: 4px;
+  font-size: 0.85em; font-style: italic; color: var(--rk-ink-soft);
+}
+.runekin.sheet .ref-slot a { font-style: normal; color: var(--rk-ink); }
+.runekin.sheet .ref-slot.drag-over { background: rgba(45, 106, 159, 0.15); border-color: #2d6a9f; }
+.runekin.sheet .add-effect { display: inline-block; margin-top: 0.3rem; font-size: 0.85em; }
+
+/* ==========================================================================
+   Calendar, World Map, Safe Havens (v0.6)
+   ========================================================================== */
+
+/* Bottom-left HUD: calendar above the Pressure tracker */
+#runekin-hud {
+  position: fixed; left: 15px; bottom: 230px; z-index: 60;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem;
+  pointer-events: none;
+}
+#runekin-hud > * { pointer-events: auto; }
+#runekin-hud #runekin-pressure { position: static; left: auto; bottom: auto; }
+
+#runekin-calendar {
+  padding: 0.25rem 0.5rem; max-width: 340px;
+  background: rgba(20, 10, 10, 0.85); color: #f3ecd8;
+  border: 1px solid var(--rk-gold); border-radius: var(--rk-radius);
+  font-size: 0.85rem; box-shadow: 0 0 6px #000;
+}
+#runekin-calendar .cal-line { display: flex; align-items: center; gap: 0.4rem; }
+#runekin-calendar .cal-line i { color: var(--rk-gold); }
+#runekin-calendar .cal-date { flex: 1; }
+#runekin-calendar .cal-time { font-family: monospace; opacity: 0.85; }
+#runekin-calendar .cal-buttons { display: flex; gap: 0.2rem; margin-top: 0.2rem; }
+#runekin-calendar button {
+  flex: 0 0 auto; width: auto; height: 1.4rem; line-height: 1; padding: 0 0.4rem; margin: 0;
+  font-size: 0.75rem; background: #3a2a20; color: #f3ecd8; border: 1px solid #6b5a48;
+}
+#runekin-calendar button:hover { background: var(--rk-crimson); }
+
+/* Danger paint toolbar */
+#runekin-danger-paint {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 100;
+  display: flex; align-items: center; gap: 0.2rem; padding: 0.3rem 0.45rem;
+  background: rgba(20, 10, 10, 0.9); color: #f3ecd8;
+  border: 1px solid var(--rk-gold); border-radius: var(--rk-radius); box-shadow: 0 0 8px #000;
+}
+#runekin-danger-paint .label { font-weight: bold; margin-right: 0.25rem; }
+#runekin-danger-paint button {
+  width: 1.9rem; height: 1.9rem; padding: 0; margin: 0; line-height: 1;
+  background: var(--c, #3a2a20); color: #fff; font-weight: bold; text-shadow: 0 0 2px #000;
+  border: 2px solid transparent; border-radius: 4px;
+}
+#runekin-danger-paint button.active { border-color: #fff; box-shadow: 0 0 6px #fff; }
+#runekin-danger-paint button.erase { background: #3a2a20; }
+#runekin-danger-paint button.done { width: auto; padding: 0 0.6rem; background: var(--rk-crimson); }
+
+/* Safe Haven sheet */
+.runekin.sheet.haven .haven-body-wrap { display: flex; flex-direction: column; height: 100%; }
+.runekin.sheet.haven .haven-header {
+  display: flex; gap: 0.6rem; align-items: center; padding: 0.4rem;
+  border-bottom: 3px solid var(--rk-crimson);
+  background: linear-gradient(180deg, var(--rk-parchment-dark), var(--rk-parchment));
+}
+.runekin.sheet.haven .haven-header .profile {
+  width: 84px; height: 84px; object-fit: cover; flex: 0 0 84px;
+  border: 2px solid var(--rk-gold); border-radius: var(--rk-radius);
+}
+.runekin.sheet.haven .haven-title { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.runekin.sheet.haven .char-kind { font-size: 0.75em; text-transform: uppercase; font-weight: bold; color: var(--rk-ink-soft); }
+.runekin.sheet.haven .char-name { font-size: 1.5em; font-weight: bold; color: var(--rk-crimson-dark); height: auto; }
+.runekin.sheet.haven .haven-line { display: flex; align-items: center; gap: 0.4rem; }
+.runekin.sheet.haven .haven-line label { font-size: 0.8em; font-weight: bold; text-transform: uppercase; color: var(--rk-ink-soft); }
+.runekin.sheet.haven .security-badge {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: var(--rk-ink); color: var(--rk-parchment); border: 3px solid var(--rk-gold);
+}
+.runekin.sheet.haven .security-badge.level-0 { border-color: var(--rk-fail); }
+.runekin.sheet.haven .sec-label { font-size: 0.65em; text-transform: uppercase; letter-spacing: 0.05em; }
+.runekin.sheet.haven .sec-value { font-size: 1.9em; font-weight: bold; line-height: 1; }
+.runekin.sheet.haven .sec-pips { display: flex; gap: 3px; margin-top: 2px; }
+.runekin.sheet.haven .sec-pips i { width: 8px; height: 8px; border-radius: 50%; background: #5a4a3a; }
+.runekin.sheet.haven .sec-pips i.on { background: var(--rk-gold); }
+
+.runekin.sheet.haven .haven-body { flex: 1; overflow-y: auto; padding: 0.5rem; }
+.runekin.sheet.haven .haven-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.4rem; margin-bottom: 0.4rem; }
+.runekin.sheet.haven .stat-box {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.3rem;
+  border: 1px solid var(--rk-gold); border-radius: var(--rk-radius); background: rgba(255,255,255,0.35); text-align: center;
+}
+.runekin.sheet.haven .stat-box > label { font-size: 0.75em; font-weight: bold; text-transform: uppercase; color: var(--rk-ink-soft); }
+.runekin.sheet.haven .stat-box > input[type=number] { width: 7.5em; text-align: center; font-size: 1.2em; font-weight: bold; }
+.runekin.sheet.haven .stat-box .big { font-size: 1.6em; font-weight: bold; line-height: 1.2; }
+.runekin.sheet.haven .stat-box .hint { margin: 0; }
+.runekin.sheet.haven .stat-box .hint input { width: 3em; height: 1.4em; text-align: center; }
+.runekin.sheet.haven .pop-bar { width: 100%; height: 6px; background: var(--rk-parchment-dark); border-radius: 3px; overflow: hidden; }
+.runekin.sheet.haven .pop-bar span { display: block; height: 100%; background: var(--rk-crimson); }
+.runekin.sheet.haven .status { font-weight: bold; font-size: 1.05em; padding: 0.1rem 0.5rem; border-radius: 999px; }
+.runekin.sheet.haven .status.ok { background: var(--rk-success); color: #fff; }
+.runekin.sheet.haven .status.new { background: var(--rk-gold); color: var(--rk-ink); }
+.runekin.sheet.haven .status.bad { background: var(--rk-fail); color: #fff; }
+.runekin.sheet.haven a.hint { cursor: pointer; text-decoration: underline; }
+
+.runekin.sheet.haven .section-title {
+  display: flex; align-items: center; gap: 0.4rem; margin: 0.6rem 0 0.3rem;
+  color: var(--rk-crimson-dark); border-bottom: 1px solid var(--rk-gold); font-size: 1.05em;
+}
+.runekin.sheet.haven .section-title .title-control { margin-left: auto; font-size: 0.9em; }
+.runekin.sheet.haven .section-title .hex-at { font-size: 0.75em; font-weight: normal; color: var(--rk-ink-soft); }
+.runekin.sheet.haven .surroundings { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; font-size: 0.85em; }
+.runekin.sheet.haven .hex-ring { display: flex; gap: 2px; flex: 0 0 auto; }
+.runekin.sheet.haven .hex-chip {
+  width: 20px; height: 23px; font-size: 0.8em; display: flex; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--c); color: #fff; font-weight: bold; text-shadow: 0 0 2px #000;
+}
+.runekin.sheet.haven .hex-chip.unknown { background: #b9ad92; color: var(--rk-ink-soft); text-shadow: none; }
+.runekin.sheet.haven .surroundings-text { flex: 1; min-width: 0; line-height: 1.2; }
+
+.runekin.sheet.haven .building-list > li { grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1.3fr) 3rem; }
+.runekin.sheet.haven .building-list > li.empty { display: block; }
+.runekin.sheet.haven .building-list .col.wide { text-align: left; }
+.runekin.sheet.haven .building-list .progress-col { display: flex; gap: 0.25rem; justify-content: center; align-items: center; }
+.runekin.sheet.haven .building-list .progress-col .fa-check { color: var(--rk-success); }
+.runekin.sheet.haven .building-list li.building { opacity: 0.8; }
+.runekin.sheet.haven .building-list li.building .name { font-style: italic; }
+.runekin.sheet.haven .building-list li.blocked .name { color: var(--rk-fail); }
+
+/* Month-end card */
+.runekin-card.month-card { border-top-color: var(--rk-gold); }
+.runekin-card.month-card.applied { opacity: 0.85; }
+.runekin-card .month-table { width: 100%; border-collapse: collapse; font-size: 0.85em; margin: 0.3rem 0; }
+.runekin-card .month-table th { text-align: left; font-size: 0.85em; color: var(--rk-ink-soft); border-bottom: 1px solid var(--rk-gold); }
+.runekin-card .month-table td { padding: 0.1rem 0.2rem; border-bottom: 1px dotted var(--rk-parchment-dark); }
+.runekin-card .month-table td.num { text-align: right; white-space: nowrap; }
+.runekin-card .month-table .calc { display: block; font-size: 0.8em; color: var(--rk-ink-soft); }
+.runekin-card .month-table tr.skipped td { color: var(--rk-ink-soft); font-style: italic; }
+.runekin-card .month-table .up { color: var(--rk-success); }
+.runekin-card .month-table .down { color: var(--rk-fail); }
+.runekin-card.month-card .rolls { font-size: 0.85em; margin: 0.2rem 0; word-break: break-word; }
+.runekin-card.month-card .danger-line { margin: 0.3rem 0; }
+.runekin-card.month-card .warning { color: var(--rk-fail); font-weight: bold; }
+.runekin-card.month-card .note { font-size: 0.85em; color: var(--rk-ink-soft); }
+.runekin.sheet.haven .surroundings-text .calc { display: block; font-size: 0.9em; color: var(--rk-ink-soft); }
+.runekin.sheet.haven .surroundings-text .up { color: var(--rk-success); }
+.runekin.sheet.haven .surroundings-text .down { color: var(--rk-fail); }
+
+/* Movable toolbars */
+.rk-grip { cursor: grab; color: #b9a77a; padding: 0 0.15rem; touch-action: none; user-select: none; }
+.rk-grip:hover { color: #fff; }
+.rk-dragging .rk-grip { cursor: grabbing; }
+#runekin-calendar.rk-detached,
+#runekin-pressure.rk-detached { position: fixed; bottom: auto; right: auto; z-index: 60; }
+.rk-dragging { opacity: 0.85; box-shadow: 0 0 10px var(--rk-gold); }
+
+/* Calendar editor */
+.runekin.calendar-config .window-content { padding: 0; display: flex; flex-direction: column; }
+.runekin.calendar-config .cal-config-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.runekin.calendar-config .cal-config-body { flex: 1; overflow-y: auto; padding: 0.5rem 0.75rem; }
+.runekin.calendar-config .cal-preview {
+  display: flex; flex-direction: column; gap: 0.1rem; padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rk-gold); border-radius: var(--rk-radius); background: rgba(255,255,255,0.4);
+}
+.runekin.calendar-config .cal-preview label { font-size: 0.75em; font-weight: bold; text-transform: uppercase; color: var(--rk-ink-soft); }
+.runekin.calendar-config .cal-preview-text { font-weight: bold; color: var(--rk-crimson-dark); }
+.runekin.calendar-config .section-title {
+  display: flex; align-items: center; margin: 0.6rem 0 0.3rem; font-size: 1.05em;
+  color: var(--rk-crimson-dark); border-bottom: 1px solid var(--rk-gold);
+}
+.runekin.calendar-config .section-title .title-control { margin-left: auto; font-size: 0.9em; }
+.runekin.calendar-config .cal-grid { display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 0.5rem; align-items: center; }
+.runekin.calendar-config .cal-rows { list-style: none; margin: 0; padding: 0; }
+.runekin.calendar-config .cal-row { display: grid; grid-template-columns: 1.8rem 1fr 4.5rem 4rem; gap: 0.3rem; align-items: center; padding: 0.1rem 0; }
+.runekin.calendar-config .weekdays .cal-row { grid-template-columns: 1.8rem 1fr 4rem; }
+.runekin.calendar-config .cal-row.header { font-size: 0.8em; font-weight: bold; color: var(--rk-ink-soft); text-transform: uppercase; }
+.runekin.calendar-config .cal-row .idx { text-align: center; color: var(--rk-ink-soft); font-size: 0.85em; }
+.runekin.calendar-config .cal-row input[type=number] { text-align: center; }
+.runekin.calendar-config .cal-row .controls { display: flex; gap: 0.45rem; justify-content: flex-end; font-size: 0.85em; }
+.runekin.calendar-config .controls a.disabled { opacity: 0.25; pointer-events: none; }
+.runekin.calendar-config .cal-check { display: flex; align-items: center; gap: 0.35rem; margin: 0.3rem 0; }
+.runekin.calendar-config .form-footer { display: flex; gap: 0.5rem; padding: 0.5rem 0.75rem; border-top: 1px solid var(--rk-gold); }
+.runekin.calendar-config .form-footer button { flex: 1; }
+
+/* Inline chat commands */
+a.rk-cmd {
+  display: inline-flex; align-items: center; gap: 0.25em; padding: 0 0.4em; margin: 0 0.1em;
+  border: 1px solid var(--rk-cmd-color, #b3191f); border-left-width: 4px; border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55); color: #2b2118; font-weight: bold; white-space: nowrap; cursor: pointer;
+}
+a.rk-cmd:hover { background: var(--rk-cmd-color, #b3191f); color: #fff; text-shadow: 0 0 2px #000; }
+a.rk-cmd i { color: var(--rk-cmd-color, #b3191f); }
+a.rk-cmd:hover i { color: #fff; }
+a.rk-cmd-heal { --rk-cmd-color: #2f7d32; }
+a.rk-cmd-energy { --rk-cmd-color: #2a6fb0; }
+a.rk-cmd-move { --rk-cmd-color: #7a4fa3; }
+a.rk-cmd-test { --rk-cmd-color: #6b5a48; }
+.rk-cmd-invalid { text-decoration: underline wavy #a3261c; }
+.runekin-card details.card-description { margin-top: 0.3rem; border-top: 1px dashed var(--rk-gold); padding-top: 0.2rem; font-size: 0.9em; }
+.runekin-card details.card-description summary { cursor: pointer; color: var(--rk-ink-soft); font-size: 0.85em; }
+.runekin-card.cmd-card p { margin: 0.15rem 0; }
+.rk-cmd-literal { font-family: monospace; white-space: nowrap; }
+
+/* Effects tab and item effects */
+.runekin.sheet .fx-table > li { grid-template-columns: minmax(0, 1fr) 4.2rem 4.2rem 4.5rem; }
+.runekin.sheet .fx-table.effects > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 4.5rem 4.5rem; }
+.runekin.sheet .fx-table > li.empty { display: block; }
+.runekin.sheet .fx-table .stepper { display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+.runekin.sheet .fx-table .stepper a { font-size: 0.75em; opacity: 0.7; }
+.runekin.sheet .fx-table .stepper a:hover { opacity: 1; }
+.runekin.sheet .fx-table .auto { font-size: 0.75em; color: var(--rk-ink-soft); }
+.runekin.sheet .fx-table .col.wide { text-align: left; }
+.runekin.sheet .fx-table li.inactive,
+.runekin.sheet .fx-list li.inactive { opacity: 0.55; }
+.runekin.sheet .fx-table select.condition-pick,
+.runekin.sheet .fx-list select.fx-condition-pick { height: 1.4rem; font-size: 0.85em; max-width: 9.5rem; color: var(--rk-ink); background: var(--rk-parchment); }
+.runekin.sheet .fx-table > li.add-row { display: block; padding: 0.15rem 0.3rem; }
+.runekin.sheet .fx-list > li { grid-template-columns: minmax(0, 1fr) auto; }
+.runekin.sheet .fx-list { margin-bottom: 0.35rem; }
+.runekin-card .condition-offer p { margin: 0.2rem 0; line-height: 1.8; }
+.runekin-card .effect-buttons button { display: inline-flex; align-items: center; gap: 0.3rem; }
+.runekin-card .effect-buttons img { border: none; }
+a.rk-cmd-condition img { width: 14px; height: 14px; border: none; filter: drop-shadow(0 0 1px #000); }
+.runekin-card.condition-note p { margin: 0; }
+
+/* Choosing Conditions to remove */
+.runekin-cleanse .cleanse-row { display: grid; grid-template-columns: auto 24px 1fr auto; align-items: center; gap: 0.45rem; padding: 0.2rem 0; border-bottom: 1px solid rgba(128,128,128,0.25); cursor: pointer; }
+.runekin-cleanse .cleanse-row img { border: none; }
+.runekin-cleanse .cleanse-row .cmeta { font-size: 0.85em; opacity: 0.75; }
+.runekin-cleanse .cleanse-row:has(input:disabled) { opacity: 0.5; }
+.runekin-cleanse .cleanse-count { text-align: right; }
+
+/* Alternating initiative */
+.rk-acted { opacity: 0.4; filter: grayscale(1); }
+.rk-acted .token-name, .rk-acted .name { text-decoration: line-through; }
+.rk-alternating .token-initiative, .rk-alternating [data-action="rollInitiative"], .rk-alternating [data-action="rollAll"], .rk-alternating [data-action="rollNPC"] { display: none !important; }
+.rk-side-players { border-left: 3px solid #3c8d4f; }
+.rk-side-enemies { border-left: 3px solid #b3191f; }
+.rk-side-banner { margin: 0.25rem 0.4rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: bold; text-align: center; color: #fff; border-left: none; }
+.rk-side-banner.rk-side-players { background: #2f6e3d; }
+.rk-side-banner.rk-side-enemies { background: #8a1418; }
+.rk-give-turn { color: #e8c86a; }
+.rk-turn-done {
+  flex: 0 0 auto; width: auto; height: 1.5rem; line-height: 1; margin: 0 0.25rem 0 0; padding: 0 0.5rem;
+  display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; font-weight: bold;
+  background: #2f6e3d; color: #fff; border: 1px solid #5fbf74; border-radius: 4px; cursor: pointer;
+}
+.rk-turn-done:hover { background: #3c8d4f; box-shadow: 0 0 6px #5fbf74; }
+.rk-turn-done:disabled { opacity: 0.5; }
+
+/* ---------- Party sheet ---------- */
+.runekin.sheet.party .party-body { display: flex; flex-direction: column; height: 100%; }
+.runekin.sheet.party .party-header {
+  display: flex; gap: 0.6rem; align-items: center; padding: 0.4rem;
+  border-bottom: 3px solid var(--rk-crimson);
+  background: linear-gradient(180deg, var(--rk-parchment-dark), var(--rk-parchment));
+}
+.runekin.sheet.party .party-header .profile { width: 72px; height: 72px; flex: 0 0 72px; object-fit: cover; border: 2px solid var(--rk-gold); border-radius: var(--rk-radius); }
+.runekin.sheet.party .party-title { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.runekin.sheet.party .char-kind { font-size: 0.75em; text-transform: uppercase; font-weight: bold; color: var(--rk-ink-soft); }
+.runekin.sheet.party .char-name { font-size: 1.4em; font-weight: bold; color: var(--rk-crimson-dark); height: auto; }
+.runekin.sheet.party .party-coins { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9em; }
+.runekin.sheet.party .party-coins label { font-weight: bold; color: var(--rk-ink-soft); }
+.runekin.sheet.party .party-coins input { width: 6em; }
+.runekin.sheet.party .party-gm { display: flex; flex-direction: column; gap: 0.3rem; }
+.runekin.sheet.party .party-gm button { white-space: nowrap; background: var(--rk-crimson); color: #fff; border: none; border-radius: var(--rk-radius); padding: 0.25rem 0.7rem; }
+.runekin.sheet.party .party-gm button:hover { background: var(--rk-crimson-dark); }
+.runekin.sheet.party .party-tabs { flex: 1; min-height: 0; }
+.runekin.sheet.party .party-tabs .tab { height: 100%; overflow-y: auto; padding: 0.4rem 0.5rem; }
+
+.runekin.sheet.party .member-card { border: 1px solid var(--rk-gold); border-radius: var(--rk-radius); margin-bottom: 0.4rem; background: rgba(255,255,255,0.35); overflow: hidden; }
+.runekin.sheet.party .member-row {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 170px 4.2rem 4.6rem 1.2rem;
+  gap: 0.5rem; align-items: center; padding: 0.3rem 0.4rem;
+}
+.runekin.sheet.party .member-row.runekin { padding-left: 1.6rem; grid-template-columns: 32px minmax(0, 1fr) 170px 4.2rem 4.6rem 1.2rem; border-top: 1px dashed var(--rk-parchment-dark); background: rgba(228, 217, 187, 0.35); }
+.runekin.sheet.party .member-row.runekin.solo { padding-left: 0.4rem; border-top: none; }
+.runekin.sheet.party .member-row .portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--rk-gold); border-radius: 4px; cursor: pointer; }
+.runekin.sheet.party .member-row .who { display: flex; flex-direction: column; min-width: 0; }
+.runekin.sheet.party .member-row .name { font-weight: bold; color: var(--rk-crimson-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.runekin.sheet.party .member-row .sub { font-size: 0.8em; color: var(--rk-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.runekin.sheet.party .member-row .conds { display: flex; gap: 2px; margin-top: 1px; }
+.runekin.sheet.party .member-row .conds img { width: 14px; height: 14px; border: none; filter: drop-shadow(0 0 1px #000); }
+.runekin.sheet.party .bars { display: flex; flex-direction: column; gap: 3px; }
+.runekin.sheet.party .mbar { position: relative; height: 15px; border-radius: 3px; background: #d8ccb0; overflow: hidden; }
+.runekin.sheet.party .mbar > span { position: absolute; inset: 0 auto 0 0; }
+.runekin.sheet.party .mbar.health > span { background: var(--rk-crimson); }
+.runekin.sheet.party .mbar.energy > span { background: #2a6fb0; }
+.runekin.sheet.party .mbar > b { position: relative; display: block; text-align: center; font-size: 0.72rem; line-height: 15px; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.runekin.sheet.party .member-row .mstat { font-size: 0.85em; white-space: nowrap; text-align: right; }
+.runekin.sheet.party .member-row .mstat i { color: var(--rk-gold); }
+.runekin.sheet.party .member-row .mstat.ready { color: var(--rk-success); font-weight: bold; }
+.runekin.sheet.party .member-row .remove { color: var(--rk-fail); }
+.runekin.sheet.party .party-items > li { grid-template-columns: minmax(0, 1fr) 6rem 3.5rem 3.5rem; }
+.runekin.sheet.party .party-items > li.empty { display: block; }
+
+/* Projects (Party and Safe Haven) */
+.runekin.sheet .project-list > li { grid-template-columns: minmax(0, 1fr) 6.5rem minmax(0, 1fr) 3.5rem; }
+.runekin.sheet .project-list > li.empty { display: block; }
+.runekin.sheet .project-list .col.wide { text-align: left; }
+.runekin.sheet .project-list .progress-cell { display: flex; align-items: center; gap: 0.4rem; }
+.runekin.sheet .project-list .pbar { flex: 1; height: 8px; border-radius: 4px; background: var(--rk-parchment-dark); overflow: hidden; }
+.runekin.sheet .project-list .pbar > span { display: block; height: 100%; background: var(--rk-crimson); }
+.runekin.sheet .project-list li.complete .pbar > span { background: var(--rk-success); }
+.runekin.sheet .project-list li.complete .name { color: var(--rk-success); }
+.runekin.sheet .project-list .done { color: var(--rk-gold); }
+.runekin.sheet .project-bar { margin: 0.3rem 0; height: 8px; }
+.runekin-card.project-card .pop-bar { height: 6px; background: var(--rk-parchment-dark); border-radius: 3px; overflow: hidden; margin: 0.2rem 0; }
+.runekin-card.project-card .pop-bar span { display: block; height: 100%; background: var(--rk-crimson); }
+.runekin.sheet.item .pop-bar { width: 100%; height: 8px; background: var(--rk-parchment-dark); border-radius: 4px; overflow: hidden; }
+.runekin.sheet.item .pop-bar span { display: block; height: 100%; background: var(--rk-crimson); }
+
+/* ==========================================================================
+   HOLO THEME — science fantasy: tech projection meets arcane sigils.
+   Active while <body> has .rk-theme-holo (Game Settings → Sheet style).
+   ========================================================================== */
+
+body.rk-theme-holo .runekin.sheet,
+body.rk-theme-holo .runekin-card,
+body.rk-theme-holo .runekin-roll-dialog,
+body.rk-theme-holo .runekin-cleanse,
+body.rk-theme-holo #runekin-pressure,
+body.rk-theme-holo #runekin-calendar,
+body.rk-theme-holo #runekin-hud {
+  --rk-parchment: rgba(9, 19, 38, 0.88);
+  --rk-parchment-dark: rgba(22, 44, 78, 0.75);
+  --rk-ink: #dcf6ff;
+  --rk-ink-soft: #82b9d1;
+  --rk-crimson: #ff3f74;          /* health / danger accent */
+  --rk-crimson-dark: #a98bff;     /* titles: arcane violet */
+  --rk-gold: rgba(84, 214, 255, 0.42);   /* hairlines */
+  --rk-row: rgba(84, 214, 255, 0.06);
+  --rk-success: #46f2b0;
+  --rk-fail: #ff5b7f;
+  --rk-radius: 3px;
+  --holo-cyan: #39dcff;
+  --holo-cyan-soft: rgba(57, 220, 255, 0.18);
+  --holo-violet: #b08cff;
+  --holo-violet-soft: rgba(176, 140, 255, 0.2);
+  --holo-glow: 0 0 6px rgba(57, 220, 255, 0.45), 0 0 18px rgba(57, 220, 255, 0.12);
+  --holo-glow-violet: 0 0 6px rgba(176, 140, 255, 0.55), 0 0 18px rgba(176, 140, 255, 0.15);
+  --holo-font: "Exo 2", "Signika", sans-serif;
+  --holo-display: "Orbitron", "Exo 2", sans-serif;
+  --holo-sigil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23b08cff' stroke-width='1.2'%3E%3Ccircle cx='100' cy='100' r='97'/%3E%3Ccircle cx='100' cy='100' r='88' stroke-dasharray='1.5 5'/%3E%3Ccircle cx='100' cy='100' r='64'/%3E%3Cpolygon points='100,24 166,138 34,138'/%3E%3Cpolygon points='100,176 34,62 166,62'/%3E%3Ccircle cx='100' cy='100' r='30' stroke-dasharray='12 5'/%3E%3Cpath d='M100 3v14M100 183v14M3 100h14M183 100h14' stroke='%2339dcff'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Projection surface ---------- */
+body.rk-theme-holo .runekin.sheet .window-content {
+  color: var(--rk-ink);
+  font-family: var(--holo-font);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 225, 255, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(rgba(57, 220, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(57, 220, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    radial-gradient(ellipse at 15% -10%, rgba(176, 140, 255, 0.28), transparent 55%),
+    radial-gradient(ellipse at 110% 110%, rgba(57, 220, 255, 0.22), transparent 55%),
+    #060c1a;
+  position: relative;
+  overflow: hidden;
+}
+/* Slowly turning sigil behind the content */
+body.rk-theme-holo .runekin.sheet .window-content::before {
+  content: "";
+  position: absolute;
+  right: -90px; top: -90px;
+  width: 300px; height: 300px;
+  background: var(--holo-sigil) center / contain no-repeat;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: rk-holo-spin 90s linear infinite;
+  z-index: 0;
+}
+/* Projector edge shimmer */
+body.rk-theme-holo .runekin.sheet .window-content::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(57, 220, 255, 0.35), inset 0 0 40px rgba(57, 220, 255, 0.12);
+  background: linear-gradient(180deg, transparent 0%, rgba(57, 220, 255, 0.05) 50%, transparent 100%) 0 -100% / 100% 40% no-repeat;
+  animation: rk-holo-sweep 7s linear infinite;
+  z-index: 2;
+}
+body.rk-theme-holo .runekin.sheet .window-content > * { position: relative; z-index: 1; }
+@keyframes rk-holo-spin { to { transform: rotate(360deg); } }
+@keyframes rk-holo-sweep { 0% { background-position: 0 -100%; } 100% { background-position: 0 220%; } }
+@media (prefers-reduced-motion: reduce) {
+  body.rk-theme-holo .runekin.sheet .window-content::before,
+  body.rk-theme-holo .runekin.sheet .window-content::after { animation: none; }
+}
+
+/* Window frame */
+body.rk-theme-holo .application.runekin.sheet,
+body.rk-theme-holo .app.runekin.sheet {
+  border: 1px solid rgba(57, 220, 255, 0.55);
+  box-shadow: 0 0 22px rgba(57, 220, 255, 0.25), 0 0 60px rgba(176, 140, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.6);
+  background: #060c1a;
+}
+body.rk-theme-holo .application.runekin.sheet .window-header {
+  background: linear-gradient(90deg, rgba(57, 220, 255, 0.22), rgba(176, 140, 255, 0.22) 60%, rgba(6, 12, 26, 0.9));
+  border-bottom: 1px solid rgba(57, 220, 255, 0.5);
+  color: #e8fbff;
+  font-family: var(--holo-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  text-shadow: 0 0 6px rgba(57, 220, 255, 0.7);
+}
+body.rk-theme-holo .application.runekin.sheet .window-header button,
+body.rk-theme-holo .application.runekin.sheet .window-header a { color: var(--holo-cyan); }
+
+/* ---------- Type ---------- */
+body.rk-theme-holo .runekin.sheet .runekin-sheet-body { font-family: var(--holo-font); }
+body.rk-theme-holo .runekin.sheet .actor-name,
+body.rk-theme-holo .runekin.sheet .char-name,
+body.rk-theme-holo .runekin.sheet .item-name,
+body.rk-theme-holo .runekin.sheet .sheet-header h1 input {
+  font-family: var(--holo-display);
+  letter-spacing: 0.05em;
+  color: #f2fbff;
+  text-shadow: 0 0 8px rgba(57, 220, 255, 0.6);
+}
+body.rk-theme-holo .runekin.sheet .char-kind,
+body.rk-theme-holo .runekin.sheet label,
+body.rk-theme-holo .runekin.sheet .stat label,
+body.rk-theme-holo .runekin.sheet .header-row label {
+  font-family: var(--holo-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--holo-cyan);
+  text-transform: uppercase;
+}
+body.rk-theme-holo .runekin.sheet .hint { color: var(--rk-ink-soft); }
+body.rk-theme-holo .runekin.sheet a { color: inherit; }
+body.rk-theme-holo .runekin.sheet a:hover,
+body.rk-theme-holo .runekin.sheet .roll-link:hover { color: var(--holo-cyan); text-shadow: var(--holo-glow); }
+
+/* Section titles: a glowing rule that fades from cyan into violet */
+body.rk-theme-holo .runekin.sheet .section-title,
+body.rk-theme-holo .runekin.sheet h3 {
+  font-family: var(--holo-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e9fbff;
+  border: none;
+  padding-bottom: 0.2rem;
+  background: linear-gradient(90deg, var(--holo-cyan), var(--holo-violet) 55%, transparent) bottom left / 100% 1px no-repeat;
+  text-shadow: 0 0 6px rgba(57, 220, 255, 0.55);
+}
+body.rk-theme-holo .runekin.sheet .section-title::before { content: "◈ "; color: var(--holo-violet); text-shadow: var(--holo-glow-violet); }
+
+/* ---------- Inputs ---------- */
+body.rk-theme-holo .runekin.sheet input,
+body.rk-theme-holo .runekin.sheet select,
+body.rk-theme-holo .runekin.sheet textarea,
+body.rk-theme-holo .runekin-roll-dialog input,
+body.rk-theme-holo .runekin-roll-dialog select {
+  color: #eafaff;
+  background: rgba(2, 10, 24, 0.65);
+  border: 1px solid rgba(57, 220, 255, 0.3);
+  border-bottom-color: rgba(57, 220, 255, 0.75);
+  border-radius: 2px;
+  font-family: var(--holo-font);
+}
+body.rk-theme-holo .runekin.sheet input:focus,
+body.rk-theme-holo .runekin.sheet select:focus,
+body.rk-theme-holo .runekin.sheet textarea:focus {
+  outline: none;
+  border-color: var(--holo-violet);
+  box-shadow: var(--holo-glow-violet);
+}
+body.rk-theme-holo .runekin.sheet input:disabled,
+body.rk-theme-holo .runekin.sheet select:disabled {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: rgba(57, 220, 255, 0.18);
+  color: #eafaff;
+}
+body.rk-theme-holo .runekin.sheet select option,
+body.rk-theme-holo .runekin.sheet select optgroup { background: #0b1830; color: #eafaff; }
+body.rk-theme-holo .runekin.sheet .attribute-header input { background: rgba(2, 10, 24, 0.75); }
+body.rk-theme-holo .runekin.sheet prose-mirror,
+body.rk-theme-holo .runekin.sheet .item-body prose-mirror,
+body.rk-theme-holo .runekin.sheet .editor-content {
+  background: rgba(2, 10, 24, 0.55);
+  color: var(--rk-ink);
+  border: 1px solid rgba(57, 220, 255, 0.2);
+}
+
+/* ---------- Buttons: chamfered projections ---------- */
+body.rk-theme-holo .runekin.sheet button,
+body.rk-theme-holo .runekin-card button,
+body.rk-theme-holo .runekin.sheet .header-actions button,
+body.rk-theme-holo .runekin.sheet.party .party-gm button {
+  font-family: var(--holo-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e9fbff;
+  background: linear-gradient(180deg, rgba(57, 220, 255, 0.2), rgba(176, 140, 255, 0.16));
+  border: 1px solid rgba(57, 220, 255, 0.6);
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  text-shadow: 0 0 6px rgba(57, 220, 255, 0.6);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+body.rk-theme-holo .runekin.sheet button:hover,
+body.rk-theme-holo .runekin-card button:hover,
+body.rk-theme-holo .runekin.sheet.party .party-gm button:hover {
+  background: linear-gradient(180deg, rgba(57, 220, 255, 0.4), rgba(176, 140, 255, 0.35));
+  box-shadow: var(--holo-glow);
+}
+body.rk-theme-holo .runekin.sheet .mode-toggle { background: rgba(130, 185, 209, 0.15); }
+body.rk-theme-holo .runekin.sheet .mode-toggle.on { background: linear-gradient(180deg, rgba(255, 190, 70, 0.45), rgba(255, 120, 60, 0.3)); border-color: #ffc46b; }
+
+/* ---------- Header and character cards ---------- */
+body.rk-theme-holo .runekin.sheet .sheet-header,
+body.rk-theme-holo .runekin.sheet .char-card,
+body.rk-theme-holo .runekin.sheet.haven .haven-header,
+body.rk-theme-holo .runekin.sheet.party .party-header {
+  background: linear-gradient(180deg, rgba(57, 220, 255, 0.1), rgba(9, 19, 38, 0.2));
+  border-color: rgba(57, 220, 255, 0.35);
+  border-bottom: 1px solid var(--holo-cyan);
+  box-shadow: 0 1px 0 rgba(176, 140, 255, 0.4), 0 6px 18px -10px rgba(57, 220, 255, 0.6);
+}
+body.rk-theme-holo .runekin.sheet .char-card { border: 1px solid rgba(57, 220, 255, 0.3); }
+body.rk-theme-holo .runekin.sheet .char-card.runekin { border-left: 3px solid var(--holo-violet); }
+body.rk-theme-holo .runekin.sheet .char-card.tamer { border-left: 3px solid var(--holo-cyan); }
+body.rk-theme-holo .runekin.sheet.edit-mode .char-cards { background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255, 196, 107, 0.06) 12px 24px); }
+
+/* Portraits sit in a glowing projector frame */
+body.rk-theme-holo .runekin.sheet .profile,
+body.rk-theme-holo .runekin.sheet .char-card .profile,
+body.rk-theme-holo .runekin.sheet .sheet-header .profile,
+body.rk-theme-holo .runekin.sheet.party .member-row .portrait {
+  border: 1px solid var(--holo-cyan);
+  border-radius: 2px;
+  box-shadow: 0 0 0 3px rgba(6, 12, 26, 0.9), 0 0 0 4px rgba(176, 140, 255, 0.55), var(--holo-glow);
+  background: radial-gradient(circle, rgba(57, 220, 255, 0.25), transparent 70%);
+}
+
+/* ---------- Stat boxes, attributes, skills ---------- */
+body.rk-theme-holo .runekin.sheet .stat,
+body.rk-theme-holo .runekin.sheet .attribute-block,
+body.rk-theme-holo .runekin.sheet .affinity,
+body.rk-theme-holo .runekin.sheet .slot,
+body.rk-theme-holo .runekin.sheet.haven .stat-box,
+body.rk-theme-holo .runekin.sheet.party .member-card,
+body.rk-theme-holo .runekin.sheet .threshold,
+body.rk-theme-holo .runekin.calendar-config .cal-preview {
+  background: linear-gradient(180deg, rgba(57, 220, 255, 0.07), rgba(6, 12, 26, 0.35));
+  border: 1px solid rgba(57, 220, 255, 0.3);
+  border-radius: 2px;
+  box-shadow: inset 0 0 12px rgba(57, 220, 255, 0.06);
+}
+body.rk-theme-holo .runekin.sheet .attribute-header {
+  background: linear-gradient(90deg, rgba(57, 220, 255, 0.22), rgba(176, 140, 255, 0.18));
+  border-bottom: 1px solid rgba(57, 220, 255, 0.45);
+  color: #f0fbff;
+  font-family: var(--holo-display);
+  letter-spacing: 0.08em;
+}
+body.rk-theme-holo .runekin.sheet .attribute-header .total { color: var(--holo-cyan); text-shadow: var(--holo-glow); }
+body.rk-theme-holo .runekin.sheet .skill:nth-child(odd) { background: rgba(57, 220, 255, 0.05); }
+body.rk-theme-holo .runekin.sheet .skill .pool { color: var(--holo-violet); text-shadow: var(--holo-glow-violet); }
+body.rk-theme-holo .runekin.sheet .skill-points.over { color: var(--rk-fail); text-shadow: 0 0 6px rgba(255, 91, 127, 0.6); }
+
+/* Resources: bright cores in a dark track */
+body.rk-theme-holo .runekin.sheet .resource.health { border-color: rgba(255, 63, 116, 0.6); box-shadow: inset 0 0 14px rgba(255, 63, 116, 0.15); }
+body.rk-theme-holo .runekin.sheet .resource.energy { border-color: rgba(57, 220, 255, 0.7); box-shadow: inset 0 0 14px rgba(57, 220, 255, 0.15); }
+body.rk-theme-holo .runekin.sheet .resource.hype { border-color: rgba(176, 140, 255, 0.7); box-shadow: inset 0 0 14px rgba(176, 140, 255, 0.15); }
+body.rk-theme-holo .runekin.sheet .resource-value input { color: #ffffff; text-shadow: var(--holo-glow); }
+body.rk-theme-holo .runekin.sheet.party .mbar,
+body.rk-theme-holo .runekin.sheet .project-list .pbar,
+body.rk-theme-holo .runekin.sheet .pop-bar,
+body.rk-theme-holo .runekin-card .pop-bar { background: rgba(2, 10, 24, 0.85); box-shadow: inset 0 0 0 1px rgba(57, 220, 255, 0.25); }
+body.rk-theme-holo .runekin.sheet.party .mbar.health > span { background: linear-gradient(90deg, #a3164a, #ff3f74); box-shadow: 0 0 8px #ff3f74; }
+body.rk-theme-holo .runekin.sheet.party .mbar.energy > span { background: linear-gradient(90deg, #0d6f9a, #39dcff); box-shadow: 0 0 8px #39dcff; }
+body.rk-theme-holo .runekin.sheet .project-list .pbar > span,
+body.rk-theme-holo .runekin.sheet .pop-bar span,
+body.rk-theme-holo .runekin-card .pop-bar span { background: linear-gradient(90deg, var(--holo-violet), var(--holo-cyan)); box-shadow: 0 0 8px var(--holo-cyan); }
+
+/* Stage chips glow in their colour */
+body.rk-theme-holo .stage-chip { border-radius: 0; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); box-shadow: none; letter-spacing: 0.05em; }
+body.rk-theme-holo .stage-chip.stage-baby { background: #6d7c8f; }
+body.rk-theme-holo .stage-chip.stage-rookie { background: #1f9e6e; }
+body.rk-theme-holo .stage-chip.stage-champion { background: #1b84c9; }
+body.rk-theme-holo .stage-chip.stage-ultimate { background: #8a4fe0; }
+body.rk-theme-holo .stage-chip.stage-mega { background: linear-gradient(90deg, #ff3f74, #b08cff); }
+
+/* ---------- Tabs ---------- */
+body.rk-theme-holo .runekin.sheet .sheet-tabs { border-bottom: 1px solid rgba(57, 220, 255, 0.35); background: rgba(6, 12, 26, 0.4); }
+body.rk-theme-holo .runekin.sheet .sheet-tabs .item {
+  font-family: var(--holo-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rk-ink-soft);
+  border-bottom: 2px solid transparent;
+}
+body.rk-theme-holo .runekin.sheet .sheet-tabs .item:hover { color: #e9fbff; }
+body.rk-theme-holo .runekin.sheet .sheet-tabs .item.active {
+  color: #ffffff;
+  border-bottom-color: var(--holo-cyan);
+  text-shadow: var(--holo-glow);
+  background: linear-gradient(0deg, rgba(57, 220, 255, 0.18), transparent);
+}
+
+/* ---------- Lists ---------- */
+body.rk-theme-holo .runekin.sheet .item-list > li { border-bottom: 1px solid rgba(57, 220, 255, 0.12); }
+body.rk-theme-holo .runekin.sheet .item-list > li.item:hover { background: rgba(57, 220, 255, 0.08); box-shadow: inset 2px 0 0 var(--holo-cyan); }
+body.rk-theme-holo .runekin.sheet .item-list .item-list-header {
+  background: linear-gradient(90deg, rgba(57, 220, 255, 0.28), rgba(176, 140, 255, 0.22) 70%, rgba(176, 140, 255, 0.05));
+  border: 1px solid rgba(57, 220, 255, 0.4);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-family: var(--holo-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0fbff;
+  text-shadow: 0 0 6px rgba(57, 220, 255, 0.6);
+}
+body.rk-theme-holo .runekin.sheet .item-list .item.equipped { background: rgba(57, 220, 255, 0.08); box-shadow: inset 3px 0 0 var(--holo-cyan); }
+body.rk-theme-holo .runekin.sheet .item-list .item.active { background: rgba(176, 140, 255, 0.12); box-shadow: inset 3px 0 0 var(--holo-violet); }
+body.rk-theme-holo .runekin.sheet .item-list .name img,
+body.rk-theme-holo .runekin.sheet .fx-table img { border: 1px solid rgba(57, 220, 255, 0.35); border-radius: 2px; background: rgba(2, 10, 24, 0.6); }
+body.rk-theme-holo .runekin.sheet .form-tag,
+body.rk-theme-holo .runekin.sheet .slot-chip { background: rgba(176, 140, 255, 0.2); color: #e8ddff; border: 1px solid rgba(176, 140, 255, 0.45); }
+body.rk-theme-holo .runekin.sheet .form-tag.current,
+body.rk-theme-holo .runekin.sheet .slot-chip.granted { background: rgba(57, 220, 255, 0.35); border-color: var(--holo-cyan); color: #fff; }
+body.rk-theme-holo .runekin.sheet .item-list .controls a { color: var(--rk-ink-soft); }
+body.rk-theme-holo .runekin.sheet .item-list .controls a:hover { color: var(--holo-cyan); }
+
+/* Collapsible halves */
+body.rk-theme-holo .runekin.sheet .section-title.collapsible .caret { color: var(--holo-violet); }
+
+/* Affinities */
+body.rk-theme-holo .runekin.sheet .affinity { border-left-width: 3px; }
+body.rk-theme-holo .runekin.sheet .affinity.resistant { border-left-color: var(--holo-cyan); }
+body.rk-theme-holo .runekin.sheet .affinity.weak { border-left-color: var(--rk-fail); }
+body.rk-theme-holo .runekin.sheet .affinity.immune { border-left-color: #8899aa; }
+body.rk-theme-holo .runekin.sheet .affinity.absorbant { border-left-color: var(--rk-success); }
+
+/* Safe Haven badge: a rune-ringed reactor */
+body.rk-theme-holo .runekin.sheet.haven .security-badge {
+  background: radial-gradient(circle, rgba(57, 220, 255, 0.25), rgba(6, 12, 26, 0.95) 65%);
+  border: 1px solid var(--holo-cyan);
+  box-shadow: 0 0 0 4px rgba(6, 12, 26, 0.9), 0 0 0 5px rgba(176, 140, 255, 0.6), var(--holo-glow);
+  color: #fff;
+}
+body.rk-theme-holo .runekin.sheet.haven .sec-pips i { background: rgba(130, 185, 209, 0.3); }
+body.rk-theme-holo .runekin.sheet.haven .sec-pips i.on { background: var(--holo-cyan); box-shadow: 0 0 6px var(--holo-cyan); }
+
+/* Party rows */
+body.rk-theme-holo .runekin.sheet.party .member-row.runekin { background: rgba(176, 140, 255, 0.06); border-top-color: rgba(176, 140, 255, 0.25); }
+body.rk-theme-holo .runekin.sheet.party .member-row .name { color: #f0fbff; }
+body.rk-theme-holo .runekin.sheet.party .member-row .mstat i { color: var(--holo-cyan); }
+
+/* ---------- Chat cards and dialogs ---------- */
+body.rk-theme-holo .runekin-card {
+  color: var(--rk-ink);
+  font-family: var(--holo-font);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 225, 255, 0.04) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 100% 0%, rgba(176, 140, 255, 0.25), transparent 60%),
+    #081226;
+  border: 1px solid rgba(57, 220, 255, 0.45);
+  border-top: 2px solid var(--holo-cyan);
+  box-shadow: 0 0 12px rgba(57, 220, 255, 0.18);
+  border-radius: 2px;
+}
+body.rk-theme-holo .runekin-card h3,
+body.rk-theme-holo .runekin-card h4 { font-family: var(--holo-display); font-size: 0.85rem; letter-spacing: 0.08em; color: #f0fbff; text-shadow: var(--holo-glow); }
+body.rk-theme-holo .runekin-card .die {
+  background: rgba(2, 10, 24, 0.8);
+  color: var(--rk-ink-soft);
+  border: 1px solid rgba(57, 220, 255, 0.25);
+  border-radius: 0;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+body.rk-theme-holo .runekin-card .die.success { background: linear-gradient(180deg, #39dcff, #2a7bff); color: #001018; }
+body.rk-theme-holo .runekin-card .die.max { background: linear-gradient(180deg, #d9c2ff, #8a4fe0); color: #fff; box-shadow: none; }
+body.rk-theme-holo .runekin-card .summary .successes strong { color: var(--holo-cyan); text-shadow: var(--holo-glow); }
+body.rk-theme-holo .runekin-card .tags span { background: rgba(57, 220, 255, 0.15); border: 1px solid rgba(57, 220, 255, 0.3); }
+body.rk-theme-holo .runekin-card .note,
+body.rk-theme-holo .runekin-card .max-count { color: var(--rk-ink-soft); }
+body.rk-theme-holo .runekin-card .outcome { font-family: var(--holo-display); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
+body.rk-theme-holo .runekin-card.outcome-fantastic .outcome { background: linear-gradient(90deg, #8a4fe0, #39dcff); box-shadow: var(--holo-glow-violet); }
+body.rk-theme-holo .runekin-card.outcome-success .outcome { background: linear-gradient(90deg, #0f7a59, #46f2b0); color: #001810; }
+body.rk-theme-holo .runekin-card.outcome-failure .outcome { background: linear-gradient(90deg, #7a0f2c, #ff5b7f); }
+body.rk-theme-holo .runekin-card a.rk-cmd { background: rgba(2, 10, 24, 0.7); color: #e9fbff; }
+body.rk-theme-holo a.rk-cmd { border-radius: 0; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); padding: 0 0.6em; }
+body.rk-theme-holo .runekin.sheet .char-cards,
+body.rk-theme-holo .runekin.sheet .sheet-tabs + *,
+body.rk-theme-holo .runekin.sheet.party .party-header,
+body.rk-theme-holo .runekin.sheet.haven .haven-header {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--holo-cyan), var(--holo-violet) 60%, transparent) 1;
+}
+body.rk-theme-holo .runekin.sheet .sheet-tabs + * { border-bottom: none; border-image: none; }
+body.rk-theme-holo .runekin.sheet .archetype-chip { color: var(--holo-cyan); text-shadow: var(--holo-glow); font-family: var(--holo-display); font-size: 0.75rem; letter-spacing: 0.06em; }
+body.rk-theme-holo .runekin.sheet .status-chip { background: linear-gradient(90deg, #a3164a, #ff3f74); box-shadow: 0 0 8px rgba(255, 63, 116, 0.6); }
+body.rk-theme-holo .runekin.sheet .skill-warning { color: #ffd2dc; background: rgba(255, 63, 116, 0.15); border: 1px solid rgba(255, 63, 116, 0.5); }
+body.rk-theme-holo .runekin.sheet .form-name { color: var(--holo-violet); text-shadow: var(--holo-glow-violet); }
+body.rk-theme-holo .runekin.sheet .level-ready { color: #ffd36b; text-shadow: 0 0 8px #ffb84d; }
+
+/* ---------- Tabs: every tab has its own outline, so narrow sheets stay readable ---------- */
+.runekin.sheet .sheet-tabs { gap: 3px; padding-top: 3px; flex-wrap: wrap; }
+.runekin.sheet .sheet-tabs .item {
+  flex: 1 1 auto;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--rk-gold);
+  border-bottom: none;
+  border-radius: var(--rk-radius) var(--rk-radius) 0 0;
+  background: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+.runekin.sheet .sheet-tabs .item.active { background: var(--rk-parchment); border-color: var(--rk-crimson); }
+body.rk-theme-holo .runekin.sheet .sheet-tabs { gap: 4px; background: transparent; }
+body.rk-theme-holo .runekin.sheet .sheet-tabs .item {
+  border: 1px solid rgba(57, 220, 255, 0.4);
+  border-bottom: none;
+  border-radius: 0;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(57, 220, 255, 0.12), rgba(6, 12, 26, 0.6));
+  box-shadow: inset 0 1px 0 rgba(57, 220, 255, 0.5), inset 1px 0 0 rgba(57, 220, 255, 0.35), inset -1px 0 0 rgba(57, 220, 255, 0.35);
+}
+body.rk-theme-holo .runekin.sheet .sheet-tabs .item:hover { background: linear-gradient(180deg, rgba(57, 220, 255, 0.25), rgba(6, 12, 26, 0.6)); }
+body.rk-theme-holo .runekin.sheet .sheet-tabs .item.active {
+  border-color: var(--holo-cyan);
+  background: linear-gradient(180deg, rgba(57, 220, 255, 0.35), rgba(176, 140, 255, 0.2));
+  box-shadow: inset 0 2px 0 var(--holo-cyan), inset 1px 0 0 var(--holo-cyan), inset -1px 0 0 var(--holo-cyan);
+}
+
+/* ---------- Chat: messages holding a Runekin card get a black frame ---------- */
+body.rk-theme-holo .chat-message:has(.runekin-card),
+body.rk-theme-holo .chat-message:has(.runekin-card).whisper,
+body.rk-theme-holo .chat-message:has(.runekin-card).blind {
+  background: #04070e;
+  border: 1px solid rgba(57, 220, 255, 0.35);
+  color: #dcf6ff;
+  box-shadow: 0 0 8px rgba(57, 220, 255, 0.12);
+}
+body.rk-theme-holo .chat-message:has(.runekin-card) .message-header,
+body.rk-theme-holo .chat-message:has(.runekin-card) .message-sender,
+body.rk-theme-holo .chat-message:has(.runekin-card) .message-metadata,
+body.rk-theme-holo .chat-message:has(.runekin-card) .whisper-to,
+body.rk-theme-holo .chat-message:has(.runekin-card) .flavor-text { color: #9fd8ee; }
+body.rk-theme-holo .chat-message:has(.runekin-card) .message-sender { color: #e9fbff; text-shadow: 0 0 6px rgba(57, 220, 255, 0.5); }
+body.rk-theme-holo .chat-message:has(.runekin-card) .message-metadata a,
+body.rk-theme-holo .chat-message:has(.runekin-card) .message-delete { color: #82b9d1; }
+body.rk-theme-holo .chat-message:has(.runekin-card) .dice-roll .dice-total,
+body.rk-theme-holo .chat-message:has(.runekin-card) .dice-roll .dice-formula { background: rgba(2, 10, 24, 0.8); color: #dcf6ff; border-color: rgba(57, 220, 255, 0.35); }
+
+/* ---------- A character on its own (e.g. a Runekin without a Tamer): one wide, short header ---------- */
+.runekin.sheet .char-cards:has(> .char-card:only-child) { grid-template-columns: minmax(0, 1fr); }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-card .char-main {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) auto;
+  grid-template-areas: "title res" "line line";
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  align-items: center;
+}
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-title { grid-area: title; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-line { grid-area: line; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-line { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-line { padding-right: 6rem; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-actions { grid-column: 2; grid-row: 2; justify-self: end; justify-content: flex-end; z-index: 1; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-actions:empty { display: none; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .resources {
+  grid-area: res;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  align-self: center;
+}
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-card .resource,
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-card .stat {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 2.9rem;
+  padding: 0.15rem 0.3rem;
+}
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-card .resource-value input { width: 1.6em; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .resources { gap: 0.25rem; }
+.runekin.sheet .char-cards:has(> .char-card:only-child) .char-card .profile { width: 64px; height: 64px; }
+
+/* Tamer line: Level and Exp each stay together on one row */
+.runekin.sheet .char-line .line-group { display: inline-flex; align-items: center; gap: 0.2rem; white-space: nowrap; flex: none; }
+.runekin.sheet .char-line .line-group .hint { margin: 0; font-style: normal; }
+.runekin.sheet .char-card.tamer .char-line { column-gap: 0.45rem; }
+.runekin.sheet .char-card.tamer .char-line .archetype-chip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 9rem; }
+.runekin.sheet .char-card.tamer .char-line { column-gap: 0.35rem; }
+.runekin.sheet .char-card.tamer .char-line input[type="number"] { width: 2.35em; padding: 0; text-align: center; font-size: 0.95em; }
+.runekin.sheet .char-card.tamer .char-line .line-group { gap: 0.15rem; }
+.runekin.sheet .char-card.tamer .char-line .archetype-chip { max-width: 7rem; }
+body.rk-theme-holo .runekin.sheet .char-card .char-line label { letter-spacing: 0.06em; font-size: 0.62rem; }
+.runekin.sheet .char-card.tamer .char-line { column-gap: 0.25rem; }
+.runekin.sheet .char-card.tamer .char-line label { font-size: 0.72em; }

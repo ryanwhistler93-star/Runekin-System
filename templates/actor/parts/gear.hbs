@@ -1,0 +1,58 @@
+{{#*inline "gearRow"}}
+<li class="item {{#if entry.item.system.equipped}}equipped{{/if}}" data-item-uuid="{{entry.item.uuid}}">
+  <a class="name" data-action="itemUse"><img src="{{entry.item.img}}" alt=""> {{entry.item.name}}
+    {{#if entry.grants}}<i class="fa-solid fa-bolt granted" data-tooltip="{{localize "RUNEKIN.GrantsAbility"}}"></i>{{/if}}</a>
+  <span class="col detail">{{entry.detail}}</span>
+  <span class="col">Mk {{entry.item.system.mark}}</span>
+  <span class="col">{{entry.item.system.quantity}}</span>
+  <span class="controls">
+    {{#if ch.owner}}{{#if entry.canEquip}}<a data-action="itemEquip" data-tooltip="{{localize "RUNEKIN.ToggleEquip"}}"><i class="fa-solid {{#if entry.item.system.equipped}}fa-shield-halved{{else}}fa-shield{{/if}}"></i></a>{{/if}}{{/if}}
+    <a data-action="itemEdit" data-tooltip="{{localize "RUNEKIN.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+    {{#if @root.editMode}}<a data-action="itemDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+  </span>
+</li>
+{{/inline}}
+<div class="item-group {{#if @root.collapsible}}collapsible-group {{#if (lookup @root.collapsed (concat section "-" ch.who))}}collapsed{{/if}}{{/if}}" data-who="{{ch.who}}">
+  {{#if @root.collapsible}}
+  <h3 class="section-title collapsible" data-action="toggleSection" data-section="{{section}}-{{ch.who}}">
+    <i class="fa-solid fa-chevron-down caret"></i> {{ch.actor.name}}
+  </h3>
+  {{/if}}
+  <div class="section-body">
+  {{#if (eq ch.who "tamer")}}
+  <div class="form-group coins">
+    <label>{{localize "RUNEKIN.Coins"}}</label>
+    <input type="number" name="{{ch.prefix}}system.coins" value="{{ch.src.coins}}" min="0" {{disabled (not ch.owner)}}>
+  </div>
+  {{/if}}
+  {{#each ch.gearSections as |sec|}}
+  {{#if sec.show}}
+  <ol class="item-list gear-list gear-{{sec.key}}">
+    <li class="item-list-header">
+      <span class="name">{{localize sec.label}}{{#if sec.showEtch}} <span class="etch-total" data-tooltip="{{localize "RUNEKIN.EtchUsedHint"}}">{{localize "RUNEKIN.EtchUsed" n=sec.etchUsed}}</span>{{/if}}</span>
+      <span class="col">{{#unless (eq sec.key "armor")}}{{localize "RUNEKIN.Details"}}{{/unless}}</span>
+      <span class="col">{{localize "RUNEKIN.Mark"}}</span>
+      <span class="col">{{localize "RUNEKIN.Quantity"}}</span>
+      <span class="controls">
+        {{#if (and @root.editMode ../ch.owner)}}{{#unless sec.other}}<a data-action="itemCreate" data-type="equipment" data-category="{{sec.key}}" data-tooltip="{{localize "RUNEKIN.AddEquipment"}}"><i class="fa-solid fa-plus"></i></a>{{/unless}}{{/if}}
+      </span>
+    </li>
+    {{#if sec.equippable}}
+    <li class="gear-sub">{{localize "RUNEKIN.Equipped"}}</li>
+    {{#each sec.equipped as |entry|}}
+    {{> gearRow entry=entry ch=../../ch}}
+    {{else}}
+    <li class="empty">{{localize "RUNEKIN.NoneEquipped"}}</li>
+    {{/each}}
+    {{#if sec.carried.length}}<li class="gear-sub">{{localize "RUNEKIN.NotEquipped"}}</li>{{/if}}
+    {{/if}}
+    {{#each sec.carried as |entry|}}
+    {{> gearRow entry=entry ch=../../ch}}
+    {{else}}
+    {{#unless sec.equippable}}<li class="empty">{{localize "RUNEKIN.NoEquipment"}}</li>{{/unless}}
+    {{/each}}
+  </ol>
+  {{/if}}
+  {{/each}}
+  </div>
+</div>

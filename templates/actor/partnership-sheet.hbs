@@ -1,0 +1,116 @@
+<div class="runekin-sheet-body">
+  <div class="sheet-toolbar">
+    <button type="button" class="mode-toggle {{#if editMode}}on{{/if}}" data-action="toggleEdit"
+            data-tooltip="{{#if editMode}}{{localize "RUNEKIN.EditModeOff"}}{{else}}{{localize "RUNEKIN.EditModeOn"}}{{/if}}">
+      <i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+      {{#if editMode}}{{localize "RUNEKIN.Editing"}}{{else}}{{localize "RUNEKIN.Locked"}}{{/if}}
+    </button>
+    <button type="button" class="small-btn" data-action="rest"><i class="fa-solid fa-campground"></i> {{localize "RUNEKIN.Action.Rest"}}</button>
+  </div>
+
+  <header class="char-cards">
+    {{#if tamer}}{{> "systems/runekin/templates/actor/parts/character-card.hbs" ch=tamer}}{{/if}}
+    {{#if runekin}}
+    {{> "systems/runekin/templates/actor/parts/character-card.hbs" ch=runekin}}
+    {{else if canCreatePartner}}
+    <section class="char-card empty-partner">
+      <p>{{localize "RUNEKIN.NoPartner"}}</p>
+      <button type="button" class="small-btn" data-action="createPartner"><i class="fa-solid fa-egg"></i> {{localize "RUNEKIN.CreatePartner"}}</button>
+      <p class="hint">{{localize "RUNEKIN.PartnerHint"}}</p>
+    </section>
+    {{/if}}
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    {{#each navTabs as |tab|}}
+    <a class="item {{tab.cssClass}}" data-action="tab" data-group="primary" data-tab="{{tab.id}}">
+      {{localize tab.label}}
+    </a>
+    {{/each}}
+  </nav>
+
+  <div class="sheet-content">
+    {{#if tamer}}
+    <section class="tab {{tabs.tamer.cssClass}}" data-group="primary" data-tab="tamer">
+      {{> "systems/runekin/templates/actor/parts/attributes.hbs" ch=tamer}}
+    </section>
+    {{/if}}
+
+    {{#if runekin}}
+    <section class="tab {{tabs.runekin.cssClass}}" data-group="primary" data-tab="runekin">
+      {{> "systems/runekin/templates/actor/parts/attributes.hbs" ch=runekin}}
+    </section>
+
+    <section class="tab forms {{tabs.forms.cssClass}}" data-group="primary" data-tab="forms" data-who="runekin">
+      {{#if runekin.lineage.length}}
+      <p class="lineage"><span class="lineage-label">{{localize "RUNEKIN.EvolutionLine"}}</span>
+        {{#each runekin.lineage as |l|}}{{#unless @first}} <i class="fa-solid fa-angle-right"></i> {{/unless}}<span class="{{#if l.current}}current{{/if}}">{{l.name}}</span>{{/each}}
+      </p>
+      {{/if}}
+      <ol class="item-list form-list">
+        <li class="item-list-header">
+          <span class="name">{{localize "TYPES.Item.form"}}</span>
+          <span class="col">{{localize "RUNEKIN.Stage.label"}}</span>
+          <span class="col">{{localize "RUNEKIN.Die"}}</span>
+          <span class="col">{{localize "RUNEKIN.Energy"}}</span>
+          <span class="controls">
+            {{#if (and editMode runekin.owner)}}<a data-action="itemCreate" data-type="form" data-tooltip="{{localize "RUNEKIN.AddForm"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+          </span>
+        </li>
+        {{#each runekin.forms as |f|}}
+        <li class="item {{#if f.active}}active{{/if}} {{#if f.inLine}}in-line{{/if}} {{#if f.locked}}locked{{/if}}" data-item-uuid="{{f.item.uuid}}">
+          <a class="name" data-action="itemEdit"><img src="{{f.item.img}}" alt=""> {{f.item.name}}</a>
+          <span class="col"><span class="stage-chip stage-{{f.item.system.stage}}">{{localize f.stageLabel}}</span></span>
+          <span class="col">d{{f.die}}</span>
+          <span class="col">{{f.item.system.energyCost}}</span>
+          <span class="controls">
+            {{#if f.active}}
+            <span class="active-tag" data-tooltip="{{localize "RUNEKIN.ActiveForm"}}"><i class="fa-solid fa-circle-check"></i></span>
+            {{else if @root.runekin.owner}}
+            <a data-action="evolve" data-tooltip="{{#if f.locked}}{{localize "RUNEKIN.FormLocked"}}{{else}}{{localize "RUNEKIN.Action.Evolve"}}{{/if}}"><i class="fa-solid fa-dna"></i></a>
+            {{/if}}
+            {{#if @root.editMode}}<a data-action="itemDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+          </span>
+          <div class="form-slots">
+            <span class="size-chip" data-tooltip="{{localize "RUNEKIN.SizeHint"}}">{{localize "RUNEKIN.SizeShort" n=f.item.system.size}}</span>
+            {{#each f.slots as |slot|}}
+            <span class="slot-chip {{#if slot.granted}}granted{{else if slot.reached}}reached{{/if}}"
+                  data-tooltip="{{#if slot.granted}}{{localize "RUNEKIN.SlotGranted"}}{{else if slot.reached}}{{localize "RUNEKIN.SlotNotInLine"}}{{else}}{{localize "RUNEKIN.SlotLocked" n=slot.level}}{{/if}}">
+              <b>{{localize "RUNEKIN.LevelShort" n=slot.level}}</b> {{#if slot.name}}{{slot.name}}{{else}}—{{/if}}
+            </span>
+            {{/each}}
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+      <p class="hint">{{localize "RUNEKIN.FormsHint"}}</p>
+    </section>
+    {{/if}}
+
+    <section class="tab abilities {{tabs.abilities.cssClass}}" data-group="primary" data-tab="abilities">
+      {{#if tamer}}{{> "systems/runekin/templates/actor/parts/abilities.hbs" ch=tamer section="abilities"}}{{/if}}
+      {{#if runekin}}{{> "systems/runekin/templates/actor/parts/abilities.hbs" ch=runekin section="abilities"}}{{/if}}
+    </section>
+
+    <section class="tab gear {{tabs.gear.cssClass}}" data-group="primary" data-tab="gear">
+      {{#if tamer}}{{> "systems/runekin/templates/actor/parts/gear.hbs" ch=tamer section="gear"}}{{/if}}
+      {{#if runekin}}{{> "systems/runekin/templates/actor/parts/gear.hbs" ch=runekin section="gear"}}{{/if}}
+    </section>
+
+    <section class="tab affinities {{tabs.affinities.cssClass}}" data-group="primary" data-tab="affinities">
+      {{#if tamer}}{{> "systems/runekin/templates/actor/parts/affinities.hbs" ch=tamer section="affinities"}}{{/if}}
+      {{#if runekin}}{{> "systems/runekin/templates/actor/parts/affinities.hbs" ch=runekin section="affinities"}}{{/if}}
+    </section>
+
+    <section class="tab effects {{tabs.effects.cssClass}}" data-group="primary" data-tab="effects">
+      {{#if tamer}}{{> "systems/runekin/templates/actor/parts/effects.hbs" ch=tamer section="effects"}}{{/if}}
+      {{#if runekin}}{{> "systems/runekin/templates/actor/parts/effects.hbs" ch=runekin section="effects"}}{{/if}}
+      <p class="hint">{{localize "RUNEKIN.Effect.TabHint"}}</p>
+    </section>
+
+    <section class="tab bio {{tabs.bio.cssClass}}" data-group="primary" data-tab="bio">
+      {{#if tamer}}{{> "systems/runekin/templates/actor/parts/bio.hbs" ch=tamer section="bio"}}{{/if}}
+      {{#if runekin}}{{> "systems/runekin/templates/actor/parts/bio.hbs" ch=runekin section="bio"}}{{/if}}
+    </section>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="item-group {{#if @root.collapsible}}collapsible-group {{#if (lookup @root.collapsed (concat section "-" ch.who))}}collapsed{{/if}}{{/if}}" data-who="{{ch.who}}">
+  {{#if @root.collapsible}}
+  <h3 class="section-title collapsible" data-action="toggleSection" data-section="{{section}}-{{ch.who}}">
+    <i class="fa-solid fa-chevron-down caret"></i> {{ch.actor.name}}
+  </h3>
+  {{/if}}
+  <div class="section-body">
+  <ol class="item-list fx-table conditions">
+    <li class="item-list-header">
+      <span class="name">{{localize "RUNEKIN.Effect.Conditions"}}</span>
+      <span class="col">CV</span>
+      <span class="col">{{localize "RUNEKIN.Effect.Turns"}}</span>
+      <span class="controls"></span>
+    </li>
+    {{#each ch.conditions as |c|}}
+    <li class="item condition" data-effect-uuid="{{c.effect.uuid}}" data-condition="{{c.id}}">
+      <span class="name" data-tooltip="{{c.text}}"><img src="{{c.icon}}" alt=""> {{c.name}}{{#if c.auto}} <i class="fa-solid fa-gears auto" data-tooltip="{{localize "RUNEKIN.Effect.Automated"}}"></i>{{/if}}</span>
+      <span class="col stepper">
+        {{#if ../ch.owner}}<a data-action="conditionStep" data-field="cv" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+        <b>{{c.cv}}</b>
+        {{#if ../ch.owner}}<a data-action="conditionStep" data-field="cv" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+      <span class="col stepper">
+        {{#if ../ch.owner}}<a data-action="conditionStep" data-field="turns" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+        <span data-tooltip="{{localize "RUNEKIN.Effect.TurnsHint"}}">{{#if c.turns}}{{c.turns}}{{else}}∞{{/if}}</span>
+        {{#if ../ch.owner}}<a data-action="conditionStep" data-field="turns" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+      <span class="controls">
+        {{#if c.test}}<a data-action="conditionTest" data-tooltip="{{c.testLabel}}"><i class="fa-solid fa-dice-d6"></i></a>{{/if}}
+        {{#if ../ch.owner}}<a data-action="effectDelete" data-tooltip="{{localize "RUNEKIN.Effect.Remove"}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </span>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "RUNEKIN.Effect.NoConditions"}}</li>
+    {{/each}}
+    {{#if ch.owner}}
+    <li class="add-row">
+      <select class="condition-pick">
+        <option value="">+ {{localize "RUNEKIN.Effect.AddCondition"}}</option>
+        {{#each ch.conditionChoices as |c|}}<option value="{{c.id}}">{{c.name}}</option>{{/each}}
+      </select>
+    </li>
+    {{/if}}
+  </ol>
+
+  <ol class="item-list fx-table effects">
+    <li class="item-list-header">
+      <span class="name">{{localize "RUNEKIN.Effect.Effects"}}</span>
+      <span class="col wide">{{localize "RUNEKIN.Effect.Changes"}}</span>
+      <span class="col">{{localize "RUNEKIN.Effect.Duration"}}</span>
+      <span class="controls">
+        {{#if ch.owner}}<a data-action="effectCreate" data-tooltip="{{localize "RUNEKIN.Effect.Create"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+    </li>
+    {{#each ch.effects as |e|}}
+    <li class="item effect {{#if e.inactive}}inactive{{/if}}" data-effect-uuid="{{e.effect.uuid}}">
+      <span class="name"><img src="{{e.effect.img}}" alt=""> {{e.effect.name}}
+        {{#if e.source}}<span class="form-tag" data-tooltip="{{localize "RUNEKIN.Effect.FromItem"}}">{{e.source}}</span>{{/if}}
+        {{#if e.suppressed}}<span class="form-tag" data-tooltip="{{localize "RUNEKIN.Effect.SuppressedHint"}}">{{localize "RUNEKIN.Effect.Suppressed"}}</span>{{/if}}
+      </span>
+      <span class="col wide detail" data-tooltip="{{e.changes}}">{{e.changes}}</span>
+      <span class="col">{{e.duration}}</span>
+      <span class="controls">
+        {{#if e.owner}}
+        <a data-action="effectToggle" data-tooltip="{{localize "RUNEKIN.Effect.Toggle"}}"><i class="fa-solid {{#if e.effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+        <a data-action="effectEdit" data-tooltip="{{localize "RUNEKIN.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+        {{#unless e.source}}<a data-action="effectDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/unless}}
+        {{/if}}
+      </span>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "RUNEKIN.Effect.NoEffects"}}</li>
+    {{/each}}
+  </ol>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+{
+  "id": "runekin",
+  "title": "Runekin TTRPG",
+  "description": "A dice pool game of Tamers and their evolving Runekin partners, surviving a ruined world together.",
+  "version": "0.8.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Sphinx"
+    }
+  ],
+  "url": "https://github.com/ryanwhistler93-star/Runekin-System",
+  "manifest": "https://github.com/ryanwhistler93-star/Runekin-System/releases/latest/download/system.json",
+  "download": "https://github.com/ryanwhistler93-star/Runekin-System/releases/latest/download/runekin.zip",
+  "esmodules": [
+    "module/runekin.mjs"
+  ],
+  "styles": [
+    "styles/runekin.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "tamer": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "runekin": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "haven": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      },
+      "party": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    },
+    "Item": {
+      "form": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "archetype": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "encounter": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "building": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "project": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "grid": {
+    "type": 2,
+    "distance": 1,
+    "units": "hex"
+  },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "energy",
+  "socket": true
+}

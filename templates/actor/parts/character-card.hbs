@@ -1,0 +1,88 @@
+<section class="char-card {{ch.who}}" data-who="{{ch.who}}">
+  <img class="profile" src="{{ch.actor.img}}" alt="{{ch.actor.name}}" {{#unless ch.locked}}data-action="editImage"{{/unless}}>
+  <div class="char-main">
+    <div class="char-title">
+      <span class="char-kind">{{localize (concat "TYPES.Actor." ch.who)}}</span>
+      <input class="char-name" type="text" name="{{ch.prefix}}name" value="{{ch.actor.name}}" {{disabled ch.locked}}>
+    </div>
+
+    {{#if (eq ch.who "tamer")}}
+    <div class="char-line">
+      {{#if ch.archetype}}
+      <a class="archetype-chip" data-action="itemEdit" data-item-uuid="{{ch.archetype.uuid}}"><i class="fa-solid fa-id-badge"></i> {{ch.archetype.name}}</a>
+      {{else if ch.owner}}
+      <button type="button" class="small-btn" data-action="chooseArchetype"><i class="fa-solid fa-id-badge"></i> {{localize "RUNEKIN.ChooseArchetype"}}</button>
+      {{/if}}
+      <span class="line-group">
+        <label>{{localize "RUNEKIN.Level"}}</label>
+        <input type="number" name="{{ch.prefix}}system.level" value="{{ch.src.level}}" min="1" max="12" {{disabled ch.locked}}>
+      </span>
+      <span class="line-group exp-group">
+        <label>{{localize "RUNEKIN.Exp"}}</label>
+        <input type="number" name="{{ch.prefix}}system.exp" value="{{ch.src.exp}}" min="0" {{disabled ch.locked}}>
+        <span class="hint">/ {{ch.expNeeded}}</span>
+        {{#if ch.sys.canLevelUp}}<span class="level-ready" data-tooltip="{{localize "RUNEKIN.LevelReady"}}"><i class="fa-solid fa-star"></i></span>{{/if}}
+      </span>
+    </div>
+    {{else}}
+    <div class="char-line">
+      <span class="stage-chip stage-{{ch.sys.stage}}">{{localize ch.sys.stageLabel}} · d{{ch.sys.die}}{{#if ch.activeForm}} · {{localize "RUNEKIN.SizeShort" n=ch.activeForm.system.size}}{{/if}}</span>
+      <span class="form-name">{{#if ch.activeForm}}{{ch.activeForm.name}}{{else}}{{localize "RUNEKIN.NoForm"}}{{/if}}</span>
+      <label>{{localize "RUNEKIN.Level"}}</label>
+      {{#if ch.levelFromTamer}}
+      <span class="readonly" data-tooltip="{{localize "RUNEKIN.LevelFromTamer"}}">{{ch.sys.effectiveLevel}}</span>
+      {{else}}
+      <input type="number" name="{{ch.prefix}}system.level" value="{{ch.src.level}}" min="1" max="12" {{disabled ch.locked}}>
+      {{/if}}
+      <span class="hint">{{localize "RUNEKIN.StageLimitLabel"}}: {{localize ch.stageLimitLabel}}</span>
+    </div>
+    {{/if}}
+
+    <div class="resources">
+      <div class="resource health">
+        <label data-tooltip="{{localize "RUNEKIN.Health"}}">{{localize "RUNEKIN.HealthShort"}}</label>
+        <div class="resource-value">
+          <input type="number" name="{{ch.prefix}}system.health.value" value="{{ch.src.health.value}}" min="0" {{disabled (not ch.owner)}}>
+          <span class="max">/ {{ch.sys.health.max}}</span>
+        </div>
+      </div>
+      <div class="resource energy">
+        <label data-tooltip="{{localize "RUNEKIN.Energy"}}">{{localize "RUNEKIN.EnergyShort"}}</label>
+        <div class="resource-value">
+          <input type="number" name="{{ch.prefix}}system.energy.value" value="{{ch.src.energy.value}}" min="0" {{disabled (not ch.owner)}}>
+          <span class="max">/ {{ch.sys.energy.max}}</span>
+        </div>
+      </div>
+      <div class="resource hype">
+        <label data-tooltip="{{localize "RUNEKIN.HypeSpendHint" n=ch.sys.hype.spendLimit}}">{{localize "RUNEKIN.Hype"}}</label>
+        <div class="resource-value">
+          <input type="number" name="{{ch.prefix}}system.hype.value" value="{{ch.src.hype.value}}" min="0" {{disabled (not ch.owner)}}>
+          <span class="max">/ {{ch.sys.hype.max}}</span>
+        </div>
+      </div>
+      <div class="stat">
+        <label data-tooltip="{{localize "RUNEKIN.Movement"}}">{{localize "RUNEKIN.MovementShort"}}</label>
+        <span class="stat-value">{{ch.sys.movement}}</span>
+      </div>
+      <div class="stat">
+        <label data-tooltip="{{localize "RUNEKIN.CVHint"}}">{{localize "RUNEKIN.CV"}}</label>
+        <span class="stat-value">{{ch.sys.conditionValue}}</span>
+      </div>
+    </div>
+
+    <div class="char-actions">
+      {{#if ch.owner}}
+      <button type="button" class="small-btn" data-action="focus">{{localize "RUNEKIN.Action.Focus"}}</button>
+      {{/if}}
+      {{#if ch.sys.unconscious}}<span class="status-chip">{{localize "RUNEKIN.Unconscious"}}</span>{{/if}}
+      {{#if (eq ch.who "runekin")}}
+      {{#if @root.editMode}}
+      {{#if ch.levelFromTamer}}
+      <button type="button" class="small-btn" data-action="mirrorTamer" data-tooltip="{{localize "RUNEKIN.Action.MirrorHint"}}"><i class="fa-solid fa-clone"></i> {{localize "RUNEKIN.Action.Mirror"}}</button>
+      <button type="button" class="small-btn ghost" data-action="unlinkPartner"><i class="fa-solid fa-link-slash"></i> {{localize "RUNEKIN.Unlink"}}</button>
+      {{/if}}
+      {{/if}}
+      {{/if}}
+    </div>
+  </div>
+</section>

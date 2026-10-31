@@ -1,0 +1,114 @@
+<div class="runekin-sheet-body party-body">
+  <div class="sheet-toolbar">
+    {{#if editable}}
+    <button type="button" class="mode-toggle {{#if editMode}}on{{/if}}" data-action="toggleEdit"
+            data-tooltip="{{#if editMode}}{{localize "RUNEKIN.EditModeOff"}}{{else}}{{localize "RUNEKIN.EditModeOn"}}{{/if}}">
+      <i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+      {{#if editMode}}{{localize "RUNEKIN.Editing"}}{{else}}{{localize "RUNEKIN.Locked"}}{{/if}}
+    </button>
+    {{/if}}
+  </div>
+
+  <header class="party-header">
+    <img class="profile" src="{{actor.img}}" alt="{{actor.name}}" {{#if editMode}}data-action="editImage"{{/if}}>
+    <div class="party-title">
+      <span class="char-kind">{{localize "TYPES.Actor.party"}}</span>
+      <input class="char-name" type="text" name="name" value="{{actor.name}}" {{disabled locked}}>
+      <div class="party-coins">
+        <label><i class="fa-solid fa-coins"></i> {{localize "RUNEKIN.Party.SharedCoins"}}</label>
+        <input type="number" name="system.coins" value="{{source.coins}}" min="0">
+      </div>
+    </div>
+    {{#if isGM}}
+    <div class="party-gm">
+      <button type="button" data-action="restAll"><i class="fa-solid fa-campground"></i> {{localize "RUNEKIN.Party.RestAll"}}</button>
+      <button type="button" data-action="awardExp"><i class="fa-solid fa-star"></i> {{localize "RUNEKIN.Party.AwardExp"}}</button>
+    </div>
+    {{/if}}
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    {{#each tabs as |t|}}
+    <a class="item {{t.cssClass}}" data-action="tab" data-group="primary" data-tab="{{t.id}}">{{localize t.label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="party-tabs">
+    <section class="tab members {{tabs.members.cssClass}}" data-group="primary" data-tab="members">
+      {{#each members as |m|}}
+      <div class="member-card" data-member="{{m.uuid}}">
+        {{#if m.tamer}}
+        <div class="member-row tamer" data-uuid="{{m.tamer.actor.uuid}}">
+          <img class="portrait" src="{{m.tamer.actor.img}}" alt="" data-action="openActor">
+          <div class="who">
+            <a class="name" data-action="openActor">{{m.tamer.actor.name}}</a>
+            <span class="sub">{{localize "RUNEKIN.LevelShort" n=m.tamer.level}} · {{m.tamer.archetype}}</span>
+            {{#if m.tamer.conditions.length}}<span class="conds">{{#each m.tamer.conditions as |c|}}<img src="{{c.img}}" data-tooltip="{{c.name}}" alt="">{{/each}}</span>{{/if}}
+          </div>
+          <div class="bars">
+            <div class="mbar health" data-tooltip="{{localize "RUNEKIN.Health"}}"><span style="width: {{m.tamer.health.pct}}%"></span><b>{{m.tamer.health.value}} / {{m.tamer.health.max}}</b></div>
+            <div class="mbar energy" data-tooltip="{{localize "RUNEKIN.Energy"}}"><span style="width: {{m.tamer.energy.pct}}%"></span><b>{{m.tamer.energy.value}} / {{m.tamer.energy.max}}</b></div>
+          </div>
+          <div class="mstat" data-tooltip="{{localize "RUNEKIN.Coins"}}"><i class="fa-solid fa-coins"></i> {{m.tamer.coins}}</div>
+          <div class="mstat {{#if m.tamer.levelReady}}ready{{/if}}" data-tooltip="{{#if m.tamer.levelReady}}{{localize "RUNEKIN.LevelReady"}}{{else}}{{localize "RUNEKIN.Exp"}}{{/if}}"><i class="fa-solid fa-star"></i> {{m.tamer.exp}}/{{m.tamer.expNeeded}}</div>
+          {{#if @root.editMode}}<a class="remove" data-action="removeMember" data-tooltip="{{localize "RUNEKIN.Party.Remove"}}"><i class="fa-solid fa-user-minus"></i></a>{{/if}}
+        </div>
+        {{/if}}
+        {{#each m.runekin as |r|}}
+        <div class="member-row runekin {{#if m.solo}}solo{{/if}}" data-uuid="{{r.actor.uuid}}">
+          <img class="portrait" src="{{r.actor.img}}" alt="" data-action="openActor">
+          <div class="who">
+            <a class="name" data-action="openActor">{{r.actor.name}}</a>
+            <span class="sub">{{r.form}}</span>
+            {{#if r.conditions.length}}<span class="conds">{{#each r.conditions as |c|}}<img src="{{c.img}}" data-tooltip="{{c.name}}" alt="">{{/each}}</span>{{/if}}
+          </div>
+          <div class="bars">
+            <div class="mbar health"><span style="width: {{r.health.pct}}%"></span><b>{{r.health.value}} / {{r.health.max}}</b></div>
+            <div class="mbar energy"><span style="width: {{r.energy.pct}}%"></span><b>{{r.energy.value}} / {{r.energy.max}}</b></div>
+          </div>
+          <div class="mstat"></div><div class="mstat"></div>
+          {{#if (and @root.editMode m.solo)}}<a class="remove" data-action="removeMember"><i class="fa-solid fa-user-minus"></i></a>{{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="empty">{{localize "RUNEKIN.Party.NoMembers"}}</p>
+      {{/each}}
+      <p class="hint">{{localize "RUNEKIN.Party.MembersHint"}}
+        {{#if isGM}}<a data-action="addPlayers"><i class="fa-solid fa-user-plus"></i> {{localize "RUNEKIN.Party.AddPlayers"}}</a>{{/if}}</p>
+    </section>
+
+    <section class="tab inventory {{tabs.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+      <ol class="item-list party-items">
+        <li class="item-list-header">
+          <span class="name">{{localize "RUNEKIN.Party.SharedInventory"}}</span>
+          <span class="col">{{localize "RUNEKIN.Category"}}</span>
+          <span class="col">{{localize "RUNEKIN.Quantity"}}</span>
+          <span class="controls">{{#if editable}}<a data-action="itemCreate" data-type="equipment" data-tooltip="{{localize "RUNEKIN.AddEquipment"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</span>
+        </li>
+        {{#each inventory as |e|}}
+        <li class="item" data-item-id="{{e.item.id}}">
+          <a class="name" data-action="itemEdit"><img src="{{e.item.img}}" alt=""> {{e.item.name}}</a>
+          <span class="col">{{e.category}}</span>
+          <span class="col">{{e.quantity}}</span>
+          <span class="controls">
+            <a data-action="itemSend" data-tooltip="{{localize "RUNEKIN.Party.Send"}}"><i class="fa-solid fa-paper-plane"></i></a>
+            {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+          </span>
+        </li>
+        {{else}}
+        <li class="empty">{{localize "RUNEKIN.Party.NoItems"}}</li>
+        {{/each}}
+      </ol>
+      <p class="hint">{{localize "RUNEKIN.Party.InventoryHint"}}</p>
+    </section>
+
+    <section class="tab projects {{tabs.projects.cssClass}}" data-group="primary" data-tab="projects">
+      {{> "systems/runekin/templates/actor/parts/projects.hbs" projects=projects editable=editable}}
+    </section>
+
+    <section class="tab notes {{tabs.notes.cssClass}}" data-group="primary" data-tab="notes">
+      {{formInput fields.description value=source.description enriched=enrichedDescription toggled=true name="system.description"}}
+    </section>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="cal-config-wrap">
+<div class="cal-config-body">
+  <p class="hint">{{localize "RUNEKIN.Calendar.ConfigIntro"}}</p>
+
+  <section class="cal-preview">
+    <label>{{localize "RUNEKIN.Calendar.Preview"}}</label>
+    <span class="cal-preview-text">{{preview}}</span>
+    <span class="cal-summary hint">{{summary}}</span>
+  </section>
+
+  <h3 class="section-title">{{localize "RUNEKIN.Calendar.General"}}</h3>
+  <div class="cal-grid">
+    <label>{{localize "RUNEKIN.Calendar.StartYearName"}}</label>
+    <input type="number" name="startYear" value="{{cal.startYear}}" step="1">
+    <label>{{localize "RUNEKIN.Calendar.YearName"}}</label>
+    <input type="text" name="yearName" value="{{cal.yearName}}" placeholder="{{localize "RUNEKIN.Calendar.YearNamePlaceholder"}}">
+    <label>{{localize "RUNEKIN.Calendar.HoursPerDay"}}</label>
+    <input type="number" name="hoursPerDay" value="{{cal.hoursPerDay}}" min="1" step="1">
+  </div>
+
+  <h3 class="section-title">{{localize "RUNEKIN.Calendar.Months"}}
+    <a class="title-control" data-action="addMonth" data-tooltip="{{localize "RUNEKIN.Calendar.AddMonth"}}"><i class="fa-solid fa-plus"></i></a>
+  </h3>
+  <ol class="cal-rows months">
+    <li class="cal-row header"><span>#</span><span>{{localize "RUNEKIN.Calendar.Name"}}</span><span>{{localize "RUNEKIN.Calendar.Days"}}</span><span></span></li>
+    {{#each months as |m|}}
+    <li class="cal-row">
+      <span class="idx">{{m.n}}</span>
+      <input type="text" name="months.{{m.i}}.name" value="{{m.name}}">
+      <input type="number" name="months.{{m.i}}.days" value="{{m.days}}" min="1" step="1">
+      <span class="controls">
+        <a data-action="moveMonth" data-index="{{m.i}}" data-dir="-1" class="{{#if m.first}}disabled{{/if}}"><i class="fa-solid fa-arrow-up"></i></a>
+        <a data-action="moveMonth" data-index="{{m.i}}" data-dir="1" class="{{#if m.last}}disabled{{/if}}"><i class="fa-solid fa-arrow-down"></i></a>
+        <a data-action="removeMonth" data-index="{{m.i}}" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>
+      </span>
+    </li>
+    {{/each}}
+  </ol>
+
+  <h3 class="section-title">{{localize "RUNEKIN.Calendar.Week"}}
+    <a class="title-control" data-action="addWeekday" data-tooltip="{{localize "RUNEKIN.Calendar.AddWeekday"}}"><i class="fa-solid fa-plus"></i></a>
+  </h3>
+  <ol class="cal-rows weekdays">
+    {{#each weekdays as |w|}}
+    <li class="cal-row">
+      <span class="idx">{{w.n}}</span>
+      <input type="text" name="weekdays.{{w.i}}" value="{{w.name}}" placeholder="{{w.placeholder}}">
+      <span class="controls"><a data-action="removeWeekday" data-index="{{w.i}}" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a></span>
+    </li>
+    {{/each}}
+  </ol>
+  <label class="cal-check"><input type="checkbox" name="weekRestart" {{checked cal.weekRestart}}> {{localize "RUNEKIN.Calendar.WeekRestart"}}</label>
+
+  <h3 class="section-title">{{localize "RUNEKIN.Calendar.OnSave"}}</h3>
+  <label class="cal-check"><input type="checkbox" name="keepDate" {{checked keepDate}}> {{localize "RUNEKIN.Calendar.KeepDate"}}</label>
+  <p class="hint">{{localize "RUNEKIN.Calendar.KeepDateHint"}}</p>
+</div>
+<footer class="form-footer">
+  <button type="button" data-action="resetDefault"><i class="fa-solid fa-rotate-left"></i> {{localize "RUNEKIN.Calendar.ResetDefault"}}</button>
+  <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "RUNEKIN.Calendar.Save"}}</button>
+</footer>
+</div>

@@ -1,0 +1,58 @@
+<div class="item-group {{#if @root.collapsible}}collapsible-group {{#if (lookup @root.collapsed (concat section "-" ch.who))}}collapsed{{/if}}{{/if}}" data-who="{{ch.who}}">
+  {{#if @root.collapsible}}
+  <h3 class="section-title collapsible" data-action="toggleSection" data-section="{{section}}-{{ch.who}}">
+    <i class="fa-solid fa-chevron-down caret"></i> {{ch.actor.name}}
+  </h3>
+  {{/if}}
+  <div class="section-body">
+  {{#if (eq ch.who "tamer")}}
+  <ol class="item-list archetype-list">
+    <li class="item-list-header">
+      <span class="name">{{localize "TYPES.Item.archetype"}}</span>
+      <span class="controls">
+        {{#if ch.owner}}<a data-action="chooseArchetype" data-tooltip="{{localize "RUNEKIN.ChooseArchetype"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+    </li>
+    {{#each ch.archetypes as |item|}}
+    <li class="item {{#if item.system.equipped}}equipped{{/if}}" data-item-uuid="{{item.uuid}}">
+      <a class="name" data-action="itemUse"><img src="{{item.img}}" alt=""> {{item.name}}</a>
+      <span class="controls">
+        {{#if ../ch.owner}}<a data-action="equipArchetype" data-tooltip="{{localize "RUNEKIN.EquipArchetype"}}"><i class="fa-solid {{#if item.system.equipped}}fa-circle-check{{else}}fa-circle{{/if}}"></i></a>{{/if}}
+        <a data-action="itemEdit" data-tooltip="{{localize "RUNEKIN.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+        {{#if @root.editMode}}<a data-action="itemDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+      </span>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "RUNEKIN.NoArchetype"}}</li>
+    {{/each}}
+  </ol>
+  {{/if}}
+  <ol class="item-list">
+    <li class="item-list-header">
+      <span class="name">{{localize "TYPES.Item.ability"}}</span>
+      <span class="col">{{localize "RUNEKIN.Activation.label"}}</span>
+      <span class="col">{{localize "RUNEKIN.Energy"}}</span>
+      <span class="col">{{localize "RUNEKIN.Range"}}</span>
+      <span class="controls">
+        {{#if (and @root.editMode ch.owner)}}<a data-action="itemCreate" data-type="ability" data-tooltip="{{localize "RUNEKIN.AddAbility"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+    </li>
+    {{#each ch.abilities as |entry|}}
+    <li class="item" data-item-uuid="{{entry.item.uuid}}">
+      <a class="name" data-action="itemUse"><img src="{{entry.item.img}}" alt=""> {{entry.item.name}}
+        {{#if entry.granted}}<i class="fa-solid fa-id-badge granted" data-tooltip="{{localize "RUNEKIN.GrantedByArchetype"}}"></i>{{/if}}
+        {{#if entry.fromForm}}<span class="form-tag {{#if entry.fromForm.current}}current{{/if}}" data-tooltip="{{localize "RUNEKIN.GrantedByForm"}}">{{entry.fromForm.name}} · {{localize "RUNEKIN.LevelShort" n=entry.fromForm.level}}</span>{{/if}}</a>
+      <span class="col">{{localize (lookup @root.config.abilityActivations entry.item.system.activation)}}</span>
+      <span class="col">{{entry.item.system.energyCost}}</span>
+      <span class="col">{{entry.item.system.range}}</span>
+      <span class="controls">
+        <a data-action="itemEdit" data-tooltip="{{localize "RUNEKIN.Edit"}}"><i class="fa-solid fa-pen"></i></a>
+        {{#if @root.editMode}}<a data-action="itemDelete" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+      </span>
+    </li>
+    {{else}}
+    <li class="empty">{{localize "RUNEKIN.NoAbilities"}}</li>
+    {{/each}}
+  </ol>
+  </div>
+</div>

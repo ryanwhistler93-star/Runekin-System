@@ -1,0 +1,570 @@
+<div class="runekin-sheet-body item-{{item.type}}">
+  <header class="sheet-header">
+    <img class="profile" src="{{item.img}}" alt="{{item.name}}" {{#unless locked}}data-action="editImage"{{/unless}}>
+    <div class="header-fields">
+      <input class="actor-name" type="text" name="name" value="{{item.name}}" placeholder="{{localize "Name"}}" {{disabled locked}}>
+      <p class="item-type">{{localize (concat "TYPES.Item." item.type)}}</p>
+    </div>
+    {{#if editable}}
+    <button type="button" class="mode-toggle {{#unless locked}}on{{/unless}}" data-action="toggleEdit"
+            data-tooltip="{{#if locked}}{{localize "RUNEKIN.EditModeOn"}}{{else}}{{localize "RUNEKIN.EditModeOff"}}{{/if}}">
+      <i class="fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+      {{#if locked}}{{localize "RUNEKIN.Locked"}}{{else}}{{localize "RUNEKIN.Editing"}}{{/if}}
+    </button>
+    {{/if}}
+  </header>
+
+  <div class="item-body">
+    {{#if isForm}}
+    <div class="grid-3">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Stage.label"}}</label>
+        <select name="system.stage" {{disabled locked}}>{{selectOptions stageOptions selected=system.stage localize=true}}</select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.EvolveCost"}}</label>
+        <input type="number" name="system.energyCost" value="{{system.energyCost}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.MovementBonus"}}</label>
+        <input type="number" name="system.movementBonus" value="{{system.movementBonus}}" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.SizeHint"}}">{{localize "RUNEKIN.Size"}}</label>
+        <input type="number" name="system.size" value="{{system.size}}" min="1" max="10" {{disabled locked}}>
+      </div>
+    </div>
+    <div class="form-group file-row">
+      <label data-tooltip="{{localize "RUNEKIN.TokenImgHint"}}">{{localize "RUNEKIN.TokenImg"}}</label>
+      <file-picker name="system.tokenImg" type="image" value="{{system.tokenImg}}" {{disabled locked}}></file-picker>
+    </div>
+    <div class="form-group file-row">
+      <label data-tooltip="{{localize "RUNEKIN.FormSoundHint"}}">{{localize "RUNEKIN.FormSound"}}</label>
+      <file-picker name="system.sound" type="audio" value="{{system.sound}}" {{disabled locked}}></file-picker>
+    </div>
+    <p class="hint">{{localize "RUNEKIN.FormDieHint" die=system.die}}</p>
+
+    <h3 class="section-title">{{localize "RUNEKIN.AttributeBonuses"}}</h3>
+    <div class="grid-4">
+      {{#each attributeRows as |row|}}
+      <div class="form-group stacked">
+        <label>{{localize row.label}}</label>
+        <input type="number" name="system.attributeBonuses.{{row.key}}" value="{{row.value}}" {{disabled @root.locked}}>
+      </div>
+      {{/each}}
+    </div>
+
+    <h3 class="section-title">{{localize "RUNEKIN.FormAbilities"}}</h3>
+    <ol class="slot-list">
+      {{#each formSlots as |slot|}}
+      <li class="slot {{#if slot.filled}}filled{{/if}} {{#if slot.missing}}missing{{/if}}" data-slot-level="{{slot.level}}" data-level="{{slot.level}}" data-uuid="{{slot.uuid}}">
+        <span class="slot-level">{{localize "RUNEKIN.LevelShort" n=slot.level}}</span>
+        {{#if slot.filled}}
+        <a class="slot-name" data-action="openGrant"><img src="{{slot.img}}" alt=""> {{slot.name}}</a>
+        {{#unless @root.locked}}<a data-action="clearSlot" data-tooltip="{{localize "RUNEKIN.ClearSlot"}}"><i class="fa-solid fa-xmark"></i></a>{{/unless}}
+        {{else}}
+        <span class="slot-empty">{{#if @root.locked}}{{localize "RUNEKIN.SlotEmpty"}}{{else}}{{localize "RUNEKIN.SlotDrop"}}{{/if}}</span>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ol>
+    {{#if orphanSlots.length}}
+    <p class="hint warning-text">{{localize "RUNEKIN.OrphanSlots"}}</p>
+    <ol class="slot-list orphans">
+      {{#each orphanSlots as |slot|}}
+      <li class="slot filled" data-level="{{slot.level}}" data-uuid="{{slot.uuid}}">
+        <span class="slot-level">{{localize "RUNEKIN.LevelShort" n=slot.level}}</span>
+        <a class="slot-name" data-action="openGrant"><img src="{{slot.img}}" alt=""> {{slot.name}}</a>
+        {{#unless @root.locked}}<a data-action="clearSlot" data-tooltip="{{localize "RUNEKIN.ClearSlot"}}"><i class="fa-solid fa-xmark"></i></a>{{/unless}}
+      </li>
+      {{/each}}
+    </ol>
+    {{/if}}
+    <p class="hint">{{localize "RUNEKIN.FormAbilitiesHint"}}</p>
+
+    <h3 class="section-title">{{localize "RUNEKIN.SkillBonuses"}}</h3>
+    <div class="grid-3">
+      {{#each skillRows as |row|}}
+      <div class="form-group">
+        <label>{{localize row.label}}</label>
+        <input type="number" name="system.skillBonuses.{{row.key}}" value="{{row.value}}" {{disabled @root.locked}}>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if isAbility}}
+    <div class="grid-2">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.AbilityUser"}}</label>
+        <select name="system.user" {{disabled locked}}>{{selectOptions config.abilityOwners selected=system.user localize=true}}</select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Activation.label"}}</label>
+        <select name="system.activation" {{disabled locked}}>{{selectOptions config.abilityActivations selected=system.activation localize=true}}</select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.SkillLabel"}}</label>
+        <select name="system.skill" {{disabled locked}}>{{selectOptions skillOptions selected=system.skill localize=true}}</select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.EnergyCost"}}</label>
+        <input type="number" name="system.energyCost" value="{{system.energyCost}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Range"}}</label>
+        <input type="number" name="system.range" value="{{system.range}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.LevelRequired"}}</label>
+        <input type="number" name="system.levelRequired" value="{{system.levelRequired}}" min="1" max="12" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.DealsDamage"}}</label>
+        <input type="checkbox" name="system.dealsDamage" {{checked system.dealsDamage}} {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.DamageType"}}</label>
+        <select name="system.damageType" {{disabled locked}}>{{selectOptions damageOptions selected=system.damageType localize=true}}</select>
+      </div>
+      <div class="form-group wide">
+        <label>{{localize "RUNEKIN.Source"}}</label>
+        <input type="text" name="system.source" value="{{system.source}}" placeholder="{{localize "RUNEKIN.SourceHint"}}" {{disabled locked}}>
+      </div>
+    </div>
+    <h3 class="section-title">{{localize "RUNEKIN.Area.Title"}}</h3>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Area.Shape"}}</label>
+        <select name="system.area.type" {{disabled locked}}>{{selectOptions areaOptions selected=system.area.type localize=true}}</select>
+      </div>
+      {{#unless (eq system.area.type "none")}}
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.Area.SizeHint"}}">{{localize "RUNEKIN.Area.Size"}}</label>
+        <input type="number" name="system.area.size" value="{{system.area.size}}" min="1" max="20" {{disabled locked}}>
+      </div>
+      {{/unless}}
+    </div>
+    <p class="hint">
+      {{#if areaColor}}<span class="area-swatch" style="background: {{areaColor}}"></span> {{localize "RUNEKIN.Area.ColorFrom" type=(localize areaColorLabel)}} {{else}}{{localize "RUNEKIN.Area.ColorUser"}} {{/if}}
+      {{localize "RUNEKIN.Area.ItemHint"}}
+    </p>
+    {{/if}}
+
+    {{#if isEquipment}}
+    <div class="grid-3">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Category"}}</label>
+        <select name="system.category" {{disabled locked}}>{{selectOptions categoryOptions selected=system.category localize=true}}</select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Mark"}}</label>
+        <input type="number" name="system.mark" value="{{system.mark}}" min="1" max="4" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Price"}}</label>
+        <input type="number" name="system.price" value="{{system.price}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Quantity"}}</label>
+        <input type="number" name="system.quantity" value="{{system.quantity}}" min="0" {{disabled locked}}>
+      </div>
+      {{#if gear.damage}}
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.DamageType"}}</label>
+        <select name="system.damageType" {{disabled locked}}>{{selectOptions damageOptions selected=system.damageType localize=true}}</select>
+      </div>
+      {{/if}}
+      {{#if gear.attack}}
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.BaseDamageHint"}}">{{localize "RUNEKIN.BaseDamage"}}</label>
+        <input type="number" name="system.baseDamage" value="{{system.baseDamage}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.AttackSkill"}}</label>
+        <select name="system.skill" {{disabled locked}}>{{selectOptions weaponSkillOptions selected=system.skill localize=true}}</select>
+      </div>
+      {{/if}}
+      {{#if gear.etch}}
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.EtchHint"}}">{{localize "RUNEKIN.Etch"}}</label>
+        <input type="number" name="system.etch" value="{{system.etch}}" min="0" {{disabled locked}}>
+      </div>
+      {{/if}}
+      {{#if gear.range}}
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Range"}}</label>
+        <input type="number" name="system.range" value="{{system.range}}" min="0" {{disabled locked}}>
+      </div>
+      {{/if}}
+      {{#if gear.equip}}
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Equipped"}}</label>
+        <input type="checkbox" name="system.equipped" {{checked system.equipped}} {{disabled locked}}>
+      </div>
+      {{/if}}
+    </div>
+    {{#if isEnergyCore}}<p class="hint">{{localize "RUNEKIN.EnergyCoreHint"}}</p>{{/if}}
+
+    {{#if gear.area}}
+    <h3 class="section-title">{{localize "RUNEKIN.Area.Title"}}</h3>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Area.Shape"}}</label>
+        <select name="system.area.type" {{disabled locked}}>{{selectOptions areaOptions selected=system.area.type localize=true}}</select>
+      </div>
+      {{#unless (eq system.area.type "none")}}
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.Area.SizeHint"}}">{{localize "RUNEKIN.Area.Size"}}</label>
+        <input type="number" name="system.area.size" value="{{system.area.size}}" min="1" max="20" {{disabled locked}}>
+      </div>
+      {{/unless}}
+    </div>
+    <p class="hint">
+      {{#if areaColor}}<span class="area-swatch" style="background: {{areaColor}}"></span> {{localize "RUNEKIN.Area.ColorFrom" type=(localize areaColorLabel)}} {{else}}{{localize "RUNEKIN.Area.ColorUser"}} {{/if}}
+      {{localize "RUNEKIN.Area.ItemHint"}}
+    </p>
+    {{/if}}
+
+    {{#if gear.effects}}
+    <h3 class="section-title">{{localize "RUNEKIN.Consumable.Effects"}}</h3>
+    <div class="grid-3">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Consumable.Damage"}}</label>
+        <input type="number" name="system.effects.damage" value="{{system.effects.damage}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Consumable.Heal"}}</label>
+        <input type="number" name="system.effects.heal" value="{{system.effects.heal}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Consumable.Energy"}}</label>
+        <input type="number" name="system.effects.energy" value="{{system.effects.energy}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group wide">
+        <label>{{localize "RUNEKIN.Consumable.Buff"}}</label>
+        <input type="text" name="system.effects.buff" value="{{system.effects.buff}}" placeholder="{{localize "RUNEKIN.Consumable.BuffHint"}}" {{disabled locked}}>
+      </div>
+    </div>
+    <p class="hint">{{localize "RUNEKIN.Consumable.Hint"}}</p>
+    {{/if}}
+
+    {{#if gear.bonuses}}
+    <h3 class="section-title">{{localize "RUNEKIN.GearBonuses"}}</h3>
+    <div class="grid-3">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Health"}}</label>
+        <input type="number" name="system.bonuses.health" value="{{system.bonuses.health}}" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Energy"}}</label>
+        <input type="number" name="system.bonuses.energy" value="{{system.bonuses.energy}}" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Movement"}}</label>
+        <input type="number" name="system.bonuses.movement" value="{{system.bonuses.movement}}" {{disabled locked}}>
+      </div>
+    </div>
+    <h4 class="sub-title">{{localize "RUNEKIN.Attributes"}}</h4>
+    <div class="grid-4">
+      {{#each gearAttributeRows as |row|}}
+      <div class="form-group stacked">
+        <label>{{localize row.label}}</label>
+        <input type="number" name="system.bonuses.attributes.{{row.key}}" value="{{row.value}}" {{disabled @root.locked}}>
+      </div>
+      {{/each}}
+    </div>
+    {{#each gearSkillGroups as |group|}}
+    <h4 class="sub-title">{{localize group.label}}</h4>
+    <div class="grid-4">
+      {{#each group.rows as |row|}}
+      <div class="form-group stacked">
+        <label>{{localize row.label}}</label>
+        <input type="number" name="system.bonuses.skills.{{row.key}}" value="{{row.value}}" {{disabled @root.locked}}>
+      </div>
+      {{/each}}
+    </div>
+    {{/each}}
+    <p class="hint">{{localize "RUNEKIN.GearBonusesHint"}}</p>
+    {{/if}}
+
+    {{#if gear.grant}}
+    <h3 class="section-title">{{localize "RUNEKIN.GearAbility"}}</h3>
+    <ol class="slot-list">
+      <li class="slot {{#if gearGrant.filled}}filled{{/if}} {{#if gearGrant.missing}}missing{{/if}}" data-gear-grant data-uuid="{{gearGrant.uuid}}">
+        {{#if gearGrant.filled}}
+        <a class="slot-name" data-action="openGrant"><img src="{{gearGrant.img}}" alt=""> {{gearGrant.name}}</a>
+        {{#unless locked}}<a data-action="clearGearGrant" data-tooltip="{{localize "RUNEKIN.ClearSlot"}}"><i class="fa-solid fa-xmark"></i></a>{{/unless}}
+        {{else}}
+        <span class="slot-empty">{{#if locked}}{{localize "RUNEKIN.SlotEmpty"}}{{else}}{{localize "RUNEKIN.SlotDrop"}}{{/if}}</span>
+        {{/if}}
+      </li>
+    </ol>
+    <p class="hint">{{localize "RUNEKIN.GearAbilityHint"}}</p>
+    {{/if}}
+    {{/if}}
+
+    {{#if isArchetype}}
+    <div class="grid-2">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Identifier"}}</label>
+        <input type="text" name="system.identifier" value="{{system.identifier}}" placeholder="scout" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Equipped"}}</label>
+        <input type="checkbox" name="system.equipped" {{checked system.equipped}} {{disabled locked}}>
+      </div>
+    </div>
+
+    <h3 class="section-title">{{localize "RUNEKIN.AttributeBonuses"}}</h3>
+    <div class="grid-4">
+      {{#each attributeRows as |row|}}
+      <div class="form-group stacked">
+        <label>{{localize row.label}}</label>
+        <input type="number" name="system.attributeBonuses.{{row.key}}" value="{{row.value}}" {{disabled @root.locked}}>
+      </div>
+      {{/each}}
+    </div>
+
+    <h3 class="section-title">{{localize "RUNEKIN.SkillBonuses"}}</h3>
+    <div class="grid-4">
+      {{#each skillRows as |row|}}
+      <div class="form-group stacked">
+        <label>{{localize row.label}}</label>
+        <input type="number" name="system.skillBonuses.{{row.key}}" value="{{row.value}}" {{disabled @root.locked}}>
+      </div>
+      {{/each}}
+    </div>
+
+    <h3 class="section-title">{{localize "RUNEKIN.ArchetypeAbilities"}}</h3>
+    <ol class="grant-list" data-grant-drop>
+      {{#each grants as |g|}}
+      <li class="grant {{#if g.missing}}missing{{/if}}" data-index="{{g.index}}" data-uuid="{{g.uuid}}">
+        <span class="grant-level">{{localize "RUNEKIN.Level"}}
+          <input type="number" min="1" max="12" value="{{g.level}}" data-grant-level="{{g.index}}" {{disabled @root.locked}}>
+        </span>
+        <a class="grant-name" data-action="openGrant"><img src="{{g.img}}" alt=""> {{g.name}}</a>
+        {{#unless @root.locked}}<a data-action="removeGrant" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/unless}}
+      </li>
+      {{else}}
+      <li class="empty">{{localize "RUNEKIN.ArchetypeAbilitiesHint"}}</li>
+      {{/each}}
+    </ol>
+    {{#if grants.length}}<p class="hint">{{localize "RUNEKIN.ArchetypeAbilitiesHint"}}</p>{{/if}}
+    {{/if}}
+
+    {{#if hasAffinities}}
+    <h3 class="section-title">{{localize "RUNEKIN.Affinities"}}</h3>
+    <p class="hint">{{localize "RUNEKIN.ItemAffinityHint"}}</p>
+    <div class="affinity-grid">
+      {{#each affinityRows as |row|}}
+      <div class="affinity {{row.value}}">
+        <label>{{localize row.label}}</label>
+        <select name="system.affinities.{{row.key}}" {{disabled @root.locked}}>
+          {{selectOptions @root.affinityOptions selected=row.value localize=true}}
+        </select>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if isProject}}
+    <div class="grid-2">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Project.CategoryLabel"}}</label>
+        <select name="system.category" {{disabled locked}}>{{selectOptions projectCategories selected=system.category localize=true}}</select>
+      </div>
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.Project.SkillHint"}}">{{localize "RUNEKIN.Project.Skill"}}</label>
+        <select name="system.skill" {{disabled locked}}>
+          <option value="" {{#unless system.skill}}selected{{/unless}}>{{localize "RUNEKIN.Project.AnySkill"}}</option>
+          {{#each projectSkills as |g|}}
+          <optgroup label="{{g.label}}">{{#each g.options as |o|}}<option value="{{o.key}}" {{#if (eq o.key ../../system.skill)}}selected{{/if}}>{{o.label}}</option>{{/each}}</optgroup>
+          {{/each}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.Project.CostHint"}}">{{localize "RUNEKIN.Project.Cost"}}</label>
+        <input type="number" name="system.cost" value="{{system.cost}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Building.Progress"}}</label>
+        <input type="number" name="system.progress" value="{{system.progress}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group wide">
+        <label>{{localize "RUNEKIN.Project.Reward"}}</label>
+        <input type="text" name="system.reward" value="{{system.reward}}" placeholder="{{localize "RUNEKIN.Project.RewardHint"}}" {{disabled locked}}>
+      </div>
+    </div>
+    <div class="pop-bar project-bar"><span style="width: {{system.percent}}%"></span></div>
+    <p class="hint">{{#if system.complete}}<i class="fa-solid fa-trophy"></i> {{localize "RUNEKIN.Project.Complete"}}{{else}}{{system.progress}} / {{system.cost}}{{/if}} · {{localize "RUNEKIN.Project.PointsHint"}}</p>
+    {{/if}}
+
+    {{#if isBuilding}}
+    <div class="grid-3">
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.Building.CostHint"}}">{{localize "RUNEKIN.Building.Cost"}}</label>
+        <input type="number" name="system.cost" value="{{system.cost}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Building.Progress"}}</label>
+        <input type="number" name="system.progress" value="{{system.progress}}" min="0" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Building.RequiresSecurity"}}</label>
+        <input type="number" name="system.requiresSecurity" value="{{system.requiresSecurity}}" min="0" max="4" {{disabled locked}}>
+      </div>
+    </div>
+    <p class="hint">{{#if system.built}}<i class="fa-solid fa-check"></i> {{localize "RUNEKIN.Building.Built"}}{{else}}{{localize "RUNEKIN.Building.UnderConstruction" pct=system.percent}}{{/if}}</p>
+    <h3 class="section-title">{{localize "RUNEKIN.Building.WhenBuilt"}}</h3>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.Haven.Defense"}}</label>
+        <input type="number" name="system.defense" value="{{system.defense}}" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label data-tooltip="{{localize "RUNEKIN.Building.PopulationHint"}}">{{localize "RUNEKIN.Building.Population"}}</label>
+        <input type="number" name="system.population" value="{{system.population}}" {{disabled locked}}>
+      </div>
+      <div class="form-group wide">
+        <label>{{localize "RUNEKIN.Building.Amenities"}}</label>
+        <input type="text" name="system.amenities" value="{{system.amenities}}" placeholder="{{localize "RUNEKIN.Building.AmenitiesHint"}}" {{disabled locked}}>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if isEncounter}}
+    <div class="encounter-attach">
+      {{#if attachedHere}}
+      <span class="attached"><i class="fa-solid fa-link"></i> {{localize "RUNEKIN.Encounter.AttachedHere" scene=activeSceneName}}</span>
+      {{else if activeSceneName}}
+      {{#if @root.editable}}<button type="button" class="small-btn" data-action="attachEncounter"><i class="fa-solid fa-link"></i> {{localize "RUNEKIN.Encounter.Attach" scene=activeSceneName}}</button>{{/if}}
+      {{/if}}
+      <span class="hint">{{localize "RUNEKIN.Encounter.AttachHint"}}</span>
+    </div>
+
+    <h3 class="section-title">{{localize "RUNEKIN.Encounter.Thresholds"}}
+      {{#unless locked}}<a class="title-control" data-action="addThreshold" data-tooltip="{{localize "RUNEKIN.Encounter.AddThreshold"}}"><i class="fa-solid fa-plus"></i></a>{{/unless}}
+    </h3>
+    {{#each thresholds as |t|}}
+    <section class="threshold {{#if t.met}}met{{/if}}" data-threshold-index="{{t.index}}">
+      <input type="hidden" name="system.thresholds.{{t.index}}.id" value="{{t.id}}" {{disabled @root.locked}}>
+      <header class="threshold-header">
+        <label class="pressure-badge" data-tooltip="{{localize "RUNEKIN.Encounter.PressureHint"}}">
+          <i class="fa-solid fa-skull"></i>
+          <input type="number" name="system.thresholds.{{t.index}}.pressure" value="{{t.pressure}}" min="1" max="99" {{disabled @root.locked}}>
+        </label>
+        <input type="text" class="threshold-name" name="system.thresholds.{{t.index}}.name" value="{{t.name}}" placeholder="{{localize "RUNEKIN.Encounter.ThresholdName"}}" {{disabled @root.locked}}>
+        {{#if t.met}}<span class="met-tag">{{localize "RUNEKIN.Encounter.Met"}}</span>{{/if}}
+        {{#unless @root.locked}}<a data-action="removeThreshold" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-trash"></i></a>{{/unless}}
+      </header>
+      <textarea name="system.thresholds.{{t.index}}.description" rows="2" placeholder="{{localize "RUNEKIN.Encounter.DescriptionHint"}}" {{disabled @root.locked}}>{{t.description}}</textarea>
+
+      <ol class="effect-list">
+        {{#each t.effects as |e|}}
+        <li class="effect" data-effect-index="{{e.index}}">
+          <div class="effect-row">
+            <select name="system.thresholds.{{t.index}}.effects.{{e.index}}.type" {{disabled @root.locked}}>{{selectOptions @root.effectOptions selected=e.type localize=true}}</select>
+            {{#if e.needsTargets}}
+            <select name="system.thresholds.{{t.index}}.effects.{{e.index}}.targets" {{disabled @root.locked}}>{{selectOptions @root.targetOptions selected=e.targets localize=true}}</select>
+            {{else}}
+            <input type="hidden" name="system.thresholds.{{t.index}}.effects.{{e.index}}.targets" value="{{e.targets}}" {{disabled @root.locked}}>
+            {{/if}}
+            {{#unless @root.locked}}<a data-action="removeEffect" data-tooltip="{{localize "RUNEKIN.Delete"}}"><i class="fa-solid fa-xmark"></i></a>{{/unless}}
+          </div>
+
+          {{#if e.is.reinforcements}}
+          <div class="effect-row">
+            <input type="hidden" name="system.thresholds.{{t.index}}.effects.{{e.index}}.actorUuid" value="{{e.actorUuid}}" {{disabled @root.locked}}>
+            <span class="ref-slot" data-effect-drop data-field="actorUuid">
+              {{#if e.actorUuid}}<a data-action="openRef" data-uuid="{{e.actorUuid}}">{{e.actorName}}</a>
+              {{#unless @root.locked}}<a data-action="clearEffectRef" data-field="actorUuid"><i class="fa-solid fa-xmark"></i></a>{{/unless}}
+              {{else}}{{localize "RUNEKIN.Encounter.DropActor"}}{{/if}}
+            </span>
+            <label>× <input type="number" name="system.thresholds.{{t.index}}.effects.{{e.index}}.count" value="{{e.count}}" min="1" max="20" {{disabled @root.locked}}></label>
+          </div>
+          {{/if}}
+
+          {{#if e.is.ability}}
+          <div class="effect-row">
+            <input type="hidden" name="system.thresholds.{{t.index}}.effects.{{e.index}}.abilityUuid" value="{{e.abilityUuid}}" {{disabled @root.locked}}>
+            <span class="ref-slot" data-effect-drop data-field="abilityUuid">
+              {{#if e.abilityUuid}}<a data-action="openRef" data-uuid="{{e.abilityUuid}}">{{e.abilityName}}</a>
+              {{#unless @root.locked}}<a data-action="clearEffectRef" data-field="abilityUuid"><i class="fa-solid fa-xmark"></i></a>{{/unless}}
+              {{else}}{{localize "RUNEKIN.Encounter.DropAbility"}}{{/if}}
+            </span>
+          </div>
+          {{/if}}
+
+          {{#if e.is.restore}}
+          <div class="effect-row">
+            <label>{{localize "RUNEKIN.HealthShort"}} + <input type="number" name="system.thresholds.{{t.index}}.effects.{{e.index}}.health" value="{{e.health}}" min="0" {{disabled @root.locked}}></label>
+            <label>{{localize "RUNEKIN.EnergyShort"}} + <input type="number" name="system.thresholds.{{t.index}}.effects.{{e.index}}.energy" value="{{e.energy}}" min="0" {{disabled @root.locked}}></label>
+          </div>
+          {{/if}}
+
+          {{#if e.is.area}}
+          <div class="effect-row">
+            <select name="system.thresholds.{{t.index}}.effects.{{e.index}}.areaType" {{disabled @root.locked}}>{{selectOptions @root.encounterAreaOptions selected=e.areaType localize=true}}</select>
+            <label>{{localize "RUNEKIN.Size"}} <input type="number" name="system.thresholds.{{t.index}}.effects.{{e.index}}.areaSize" value="{{e.areaSize}}" min="1" max="20" {{disabled @root.locked}}></label>
+            <label>{{localize "RUNEKIN.Consumable.Damage"}} <input type="number" name="system.thresholds.{{t.index}}.effects.{{e.index}}.damage" value="{{e.damage}}" min="0" {{disabled @root.locked}}></label>
+            <select name="system.thresholds.{{t.index}}.effects.{{e.index}}.damageType" {{disabled @root.locked}}>{{selectOptions @root.damageOptions selected=e.damageType localize=true}}</select>
+          </div>
+          {{/if}}
+
+          {{#if e.is.note}}
+          <div class="effect-row">
+            <input type="text" class="wide" name="system.thresholds.{{t.index}}.effects.{{e.index}}.text" value="{{e.text}}" placeholder="{{localize "RUNEKIN.Encounter.NoteHint"}}" {{disabled @root.locked}}>
+          </div>
+          {{/if}}
+        </li>
+        {{else}}
+        <li class="empty">{{localize "RUNEKIN.Encounter.NoEffects"}}</li>
+        {{/each}}
+      </ol>
+      {{#unless @root.locked}}<a class="add-effect" data-action="addEffect"><i class="fa-solid fa-plus"></i> {{localize "RUNEKIN.Encounter.AddEffect"}}</a>{{/unless}}
+    </section>
+    {{else}}
+    <p class="empty">{{localize "RUNEKIN.Encounter.NoThresholds"}}</p>
+    {{/each}}
+    <p class="hint">{{localize "RUNEKIN.Encounter.SheetHint"}}</p>
+    {{/if}}
+
+    {{#if hasEffects}}
+    <h3 class="section-title">{{localize "RUNEKIN.Effect.Effects"}}</h3>
+    <ol class="item-list fx-list">
+      <li class="item-list-header">
+        <span class="name" data-tooltip="{{localize "RUNEKIN.Effect.OnOwnerHint"}}">{{localize "RUNEKIN.Effect.OnOwner"}}</span>
+        <span class="controls">{{#if editable}}<a data-action="fxCreate" data-transfer="true" data-tooltip="{{localize "RUNEKIN.Effect.Create"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</span>
+      </li>
+      {{#each ownerEffects as |r|}}
+      <li class="item {{#if r.effect.disabled}}inactive{{/if}}" data-effect-id="{{r.effect.id}}">
+        <a class="name" data-action="fxEdit"><img src="{{r.effect.img}}" alt=""> {{r.effect.name}}</a>
+        <span class="controls">{{#if @root.editable}}
+          <a data-action="fxToggle"><i class="fa-solid {{#if r.effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+          <a data-action="fxDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "RUNEKIN.Effect.NoEffects"}}</li>{{/each}}
+    </ol>
+    <ol class="item-list fx-list">
+      <li class="item-list-header">
+        <span class="name" data-tooltip="{{localize "RUNEKIN.Effect.OnTargetsHint"}}">{{localize "RUNEKIN.Effect.OnTargets"}}</span>
+        <span class="controls">{{#if editable}}
+          <select class="fx-condition-pick"><option value="">+ {{localize "RUNEKIN.Effect.AddCondition"}}</option>
+            {{#each conditionChoices as |c|}}<option value="{{c.id}}">{{c.name}}</option>{{/each}}</select>
+          <a data-action="fxCreate" data-transfer="false" data-tooltip="{{localize "RUNEKIN.Effect.Create"}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</span>
+      </li>
+      {{#each targetEffects as |r|}}
+      <li class="item" data-effect-id="{{r.effect.id}}">
+        <a class="name" data-action="fxEdit"><img src="{{r.effect.img}}" alt=""> {{r.effect.name}}{{#if r.cv}} (CV {{r.cv}}){{/if}}</a>
+        <span class="controls">{{#if @root.editable}}<a data-action="fxDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{else}}<li class="empty">{{localize "RUNEKIN.Effect.NoEffects"}}</li>{{/each}}
+    </ol>
+    <p class="hint">{{localize "RUNEKIN.Effect.ItemHint"}}</p>
+    {{/if}}
+
+    <h3 class="section-title">{{localize "RUNEKIN.Description"}}</h3>
+    {{formInput fields.description value=system.description enriched=enrichedDescription toggled=true name="system.description" disabled=locked}}
+  </div>
+</div>
