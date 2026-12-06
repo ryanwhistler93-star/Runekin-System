@@ -1637,3 +1637,24 @@ body.rk-theme-holo .chat-message:has(.runekin-card) .dice-roll .dice-formula { b
 body.rk-theme-holo .runekin.sheet .char-card .char-line label { letter-spacing: 0.06em; font-size: 0.62rem; }
 .runekin.sheet .char-card.tamer .char-line { column-gap: 0.25rem; }
 .runekin.sheet .char-card.tamer .char-line label { font-size: 0.72em; }
+
+/* ---------- Fusion ---------- */
+.rk-fusion-bar { display: flex; gap: 0.3rem; align-items: center; margin: 0.3rem 0.4rem; }
+.rk-fusion-btn { flex: 1; font-weight: bold; color: #fff; border: 1px solid #7a3df0; background: linear-gradient(90deg, #4b1fa8, #b3191f); text-shadow: 0 0 4px rgba(0,0,0,0.6); }
+.rk-fusion-btn:hover:not(:disabled) { box-shadow: 0 0 8px #b07cff; }
+.rk-fusion-btn.used { background: #555; border-color: #777; opacity: 0.8; }
+.rk-fusion-reset { flex: 0 0 auto; padding: 0 0.3rem; }
+.rk-fusion-dialog .rk-fusion-warn { color: #c87f0a; font-weight: bold; }
+.rk-fusion-dialog .rk-fusion-cost .bad { color: #b3191f; }
+.rk-fusion-dialog .rk-fusion-pay { width: 100%; margin: 0.3rem 0; }
+.rk-fusion-dialog .rk-fusion-pay td { padding: 0.1rem 0.25rem; vertical-align: middle; }
+.rk-fusion-dialog .rk-fusion-pay td img { vertical-align: middle; border: none; }
+.rk-fusion-dialog .rk-fusion-pay td.num { text-align: center; }
+.rk-fusion-dialog .rk-fusion-pay input { width: 4em; }
+.runekin-card.fusion-card { border-top-color: #6a2fd0; }
+.runekin-card.fusion-card .fusion-text p { margin: 0.3rem 0; }
+.runekin-card.fusion-card .fusion-paid { list-style: none; margin: 0.3rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: 0.85em; }
+.runekin-card.fusion-card .fusion-paid img { vertical-align: middle; border: none; }
+.rk-fusion-config-body { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.4rem; overflow-y: auto; }
+.rk-fusion-config .rk-fusion-level { display: flex; flex-direction: column; gap: 0.25rem; }
+.rk-fusion-config .rk-fusion-level textarea { min-height: 5em; font-family: monospace; font-size: 0.85em; }

@@ -1,4 +1,4 @@
-# Runekin TTRPG — Foundry VTT System (v14) · v0.8.0
+# Runekin TTRPG — Foundry VTT System (v14) · v0.9.0
 
 A dice pool system for the Runekin TTRPG by Sphinx. Players control a **Tamer** and their **Runekin** partner.
 
@@ -256,6 +256,18 @@ Game Settings → **Initiative method**:
   - A banner at the top of the tracker shows **Players' Turn** or **Enemies' Turn**. Initiative numbers and roll buttons are hidden.
   - **Previous Turn** undoes the last Turn: that creature becomes active again and is no longer greyed out.
   - Players use the tracker's normal **End Turn** button.
+
+## Fusions
+
+During an Encounter, a **Fusion** button sits under the combat tracker for everyone whose Runekin are in it.
+
+- **Opening it** shows the Fusion Level (the average Level of the Players' Tamers in the Encounter, rounded) and the cost: (PL + 2) × the number of Players' Runekin in the Encounter.
+- **Paying:** each Tamer's and Runekin's Hype is listed with how much they pay. *Split the cost automatically* spreads it; you can change any amount. The total must match the cost.
+- **Choosing a Level:** players may choose any lower Level. The GM may pick up to the highest Level present, change PL, and add extra Hype for an upgrade. The dialog says when an even number of different Levels means the GM decides.
+- **Fuse!** spends the Hype and posts the Fusion's chat card. Its damage, healing and Condition buttons work like chat commands: target the tokens, then click. A player's Fusion goes through the GM automatically.
+- **Once per Session:** after a Fusion the button shows *Fusion used*. The GM clicks ↺ next to it (or uses Settings → Fusions) at the start of a new Session.
+
+**Settings → Fusions** (GM) edits each Level's name and text. In the text, `{10 + PL}`, `{PL * 5}` or `{PL / 2}` are worked out with PL (rounding up), and commands like `[[damage:{10 + PL}:fire]]` or `[[condition:broken:{PL / 2}]]` become buttons. Levels 1–4 are the rulebook's; 5–12 are drafts to replace with your own.
 
 ## Party sheet
 

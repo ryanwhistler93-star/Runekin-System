@@ -24,6 +24,7 @@ import { Initiative, RunekinCombat } from "./initiative.mjs";
 import { WorldMap } from "./worldmap.mjs";
 import { Havens } from "./havens.mjs";
 import { MonthEnd } from "./month-end.mjs";
+import { Fusion, FusionConfig } from "./fusion.mjs";
 
 /* -------------------------------------------- */
 /*  Init                                        */
@@ -34,7 +35,7 @@ Hooks.once("init", () => {
 
   CONFIG.RUNEKIN = RUNEKIN;
   game.runekin = { RUNEKIN, runekinTest, Pressure, FormFX, Encounter, defend, resolveContest, seedArchetypes,
-    Calendar, CalendarConfig, HUD, WorldMap, Havens, MonthEnd, ChatCommands, Conditions, Initiative, Party };
+    Calendar, CalendarConfig, HUD, WorldMap, Havens, MonthEnd, ChatCommands, Conditions, Initiative, Party, Fusion, FusionConfig };
 
   // Documents & data models
   CONFIG.Actor.documentClass = RunekinActor;
@@ -47,6 +48,8 @@ Hooks.once("init", () => {
   Conditions.register();
   Initiative.registerSettings();
   Initiative.register();
+  Fusion.registerSettings();
+  Fusion.register();
   Object.assign(CONFIG.Actor.dataModels, { tamer: TamerData, runekin: RunekinData, haven: HavenData, party: PartyData });
   Object.assign(CONFIG.Item.dataModels, { form: RunekinFormData, ability: AbilityData, equipment: EquipmentData, archetype: ArchetypeData, encounter: EncounterData, building: BuildingData, project: ProjectData });
 
