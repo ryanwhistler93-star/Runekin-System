@@ -48,7 +48,8 @@ export class PartnershipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       effectDelete: PartnershipSheet.#onEffectDelete,
       effectToggle: PartnershipSheet.#onEffectToggle,
       conditionStep: PartnershipSheet.#onConditionStep,
-      conditionTest: PartnershipSheet.#onConditionTest
+      conditionTest: PartnershipSheet.#onConditionTest,
+      postPassive: PartnershipSheet.#onPostPassive
     }
   };
 
@@ -206,6 +207,14 @@ export class PartnershipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     } else {
       const limit = RUNEKIN.stages[sys.stageLimit].order;
       ctx.activeForm = sys.form;
+      const passive = sys.form?.system.passive;
+      if ( passive && (passive.name || passive.description) ) {
+        const text = foundry.utils.escapeHTML((passive.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+        ctx.passive = {
+          name: passive.name || game.i18n.localize("RUNEKIN.Passive.label"),
+          tooltip: `${text ? `${text}<br>` : ""}<em>${game.i18n.localize("RUNEKIN.Passive.PostHint")}</em>`
+        };
+      }
       ctx.stageLimitLabel = RUNEKIN.stages[sys.stageLimit].label;
       ctx.levelFromTamer = !!sys.tamerActor;
       const lineIds = sys.lineage.map(f => f.id);
@@ -547,6 +556,23 @@ export class PartnershipSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #onEvolve(event, target) {
     const item = this._item(target);
     item?.actor?.evolve(item.id);
+  }
+
+  /** Send the active Form's passive Ability to chat. */
+  static async #onPostPassive(event, target) {
+    const actor = await fromUuid(target.dataset.actorUuid);
+    const form = actor?.system.form;
+    const passive = form?.system.passive;
+    if ( !passive || !(passive.name || passive.description) ) return;
+    const L = k => game.i18n.localize(k);
+    const esc = foundry.utils.escapeHTML;
+    const text = await foundry.applications.ux.TextEditor.implementation.enrichHTML(passive.description ?? "", { relativeTo: form });
+    const content = `<div class="runekin-card passive-card">
+      <header class="card-header"><img src="${form.img}" width="36" height="36" alt=""><h3>${esc(passive.name || L("RUNEKIN.Passive.label"))}</h3></header>
+      <div class="tags"><span>${L("RUNEKIN.Passive.label")}</span><span>${esc(form.name)}</span><span>${L(RUNEKIN.stages[form.system.stage]?.label ?? "")}</span></div>
+      <div class="card-description">${text}</div>
+    </div>`;
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content });
   }
 
   static #onMirrorTamer() { this.pair.runekin?.mirrorTamer(); }

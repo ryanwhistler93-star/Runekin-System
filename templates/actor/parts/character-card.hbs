@@ -28,6 +28,7 @@
     <div class="char-line">
       <span class="stage-chip stage-{{ch.sys.stage}}">{{localize ch.sys.stageLabel}} · d{{ch.sys.die}}{{#if ch.activeForm}} · {{localize "RUNEKIN.SizeShort" n=ch.activeForm.system.size}}{{/if}}</span>
       <span class="form-name">{{#if ch.activeForm}}{{ch.activeForm.name}}{{else}}{{localize "RUNEKIN.NoForm"}}{{/if}}</span>
+      {{#if ch.passive}}<a class="passive-chip" data-action="postPassive" data-actor-uuid="{{ch.actor.uuid}}" data-tooltip="{{ch.passive.tooltip}}"><i class="fa-solid fa-sparkles"></i> {{ch.passive.name}} <i class="fa-solid fa-comment-dots"></i></a>{{/if}}
       <label>{{localize "RUNEKIN.Level"}}</label>
       {{#if ch.levelFromTamer}}
       <span class="readonly" data-tooltip="{{localize "RUNEKIN.LevelFromTamer"}}">{{ch.sys.effectiveLevel}}</span>

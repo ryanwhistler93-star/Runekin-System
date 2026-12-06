@@ -1658,3 +1658,12 @@ body.rk-theme-holo .runekin.sheet .char-card .char-line label { letter-spacing: 
 .rk-fusion-config-body { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.4rem; overflow-y: auto; }
 .rk-fusion-config .rk-fusion-level { display: flex; flex-direction: column; gap: 0.25rem; }
 .rk-fusion-config .rk-fusion-level textarea { min-height: 5em; font-family: monospace; font-size: 0.85em; }
+
+/* ---------- Form passive ---------- */
+.runekin .passive-chip { display: inline-flex; align-items: center; gap: 0.25em; padding: 0 0.45em; border-radius: 0.8em;
+  border: 1px solid #b07cff; background: rgba(122, 61, 240, 0.15); font-size: 0.85em; white-space: nowrap; cursor: pointer; }
+.runekin .passive-chip:hover { box-shadow: 0 0 6px #b07cff; }
+.runekin .passive-chip .fa-comment-dots { opacity: 0.7; font-size: 0.9em; }
+.runekin .passive-editor .editor, .runekin .passive-editor prose-mirror { min-height: 5em; }
+.runekin-card.passive-card { border-top-color: #7a3df0; }
+.runekin-card.passive-card .card-description p { margin: 0.3rem 0; }

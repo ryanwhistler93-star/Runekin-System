@@ -59,7 +59,7 @@
         </li>
         {{#each runekin.forms as |f|}}
         <li class="item {{#if f.active}}active{{/if}} {{#if f.inLine}}in-line{{/if}} {{#if f.locked}}locked{{/if}}" data-item-uuid="{{f.item.uuid}}">
-          <a class="name" data-action="itemEdit"><img src="{{f.item.img}}" alt=""> {{f.item.name}}</a>
+          <a class="name" data-action="itemEdit"><img src="{{f.item.img}}" alt=""> {{f.item.name}}{{#if f.item.system.passive.name}} <span class="form-tag" data-tooltip="{{localize "RUNEKIN.Passive.label"}}"><i class="fa-solid fa-sparkles"></i> {{f.item.system.passive.name}}</span>{{/if}}</a>
           <span class="col"><span class="stage-chip stage-{{f.item.system.stage}}">{{localize f.stageLabel}}</span></span>
           <span class="col">d{{f.die}}</span>
           <span class="col">{{f.item.system.energyCost}}</span>

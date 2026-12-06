@@ -30,6 +30,14 @@
         <input type="number" name="system.movementBonus" value="{{system.movementBonus}}" {{disabled locked}}>
       </div>
       <div class="form-group">
+        <label>{{localize "RUNEKIN.HealthBonus"}}</label>
+        <input type="number" name="system.healthBonus" value="{{system.healthBonus}}" {{disabled locked}}>
+      </div>
+      <div class="form-group">
+        <label>{{localize "RUNEKIN.EnergyBonus"}}</label>
+        <input type="number" name="system.energyBonus" value="{{system.energyBonus}}" {{disabled locked}}>
+      </div>
+      <div class="form-group">
         <label data-tooltip="{{localize "RUNEKIN.SizeHint"}}">{{localize "RUNEKIN.Size"}}</label>
         <input type="number" name="system.size" value="{{system.size}}" min="1" max="10" {{disabled locked}}>
       </div>
@@ -53,6 +61,16 @@
       </div>
       {{/each}}
     </div>
+
+    <h3 class="section-title">{{localize "RUNEKIN.Passive.label"}}</h3>
+    <div class="form-group">
+      <label>{{localize "RUNEKIN.Passive.Name"}}</label>
+      <input type="text" name="system.passive.name" value="{{system.passive.name}}" placeholder="{{localize "RUNEKIN.Passive.NamePlaceholder"}}" {{disabled locked}}>
+    </div>
+    <div class="passive-editor">
+      {{formInput fields.passive.fields.description value=system.passive.description enriched=enrichedPassive toggled=true name="system.passive.description" disabled=locked}}
+    </div>
+    <p class="hint">{{localize "RUNEKIN.Passive.Hint"}}</p>
 
     <h3 class="section-title">{{localize "RUNEKIN.FormAbilities"}}</h3>
     <ol class="slot-list">

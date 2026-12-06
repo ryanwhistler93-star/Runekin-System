@@ -35,6 +35,13 @@ export class RunekinFormData extends foundry.abstract.TypeDataModel {
       /** Optional sound for changing into this Form; when blank the world default is used. */
       sound: new StringField({ required: true, blank: true, initial: "" }),
       movementBonus: int(0),
+      healthBonus: int(0),
+      energyBonus: int(0),
+      /** The Form's passive Ability, shown on the Runekin sheet and sent to chat from there. */
+      passive: new SchemaField({
+        name: new StringField({ required: true, blank: true, initial: "" }),
+        description: new HTMLField()
+      }),
       attributeBonuses: new SchemaField(Object.fromEntries(Object.keys(RUNEKIN.attributes).map(k => [k, int(0)]))),
       skillBonuses: new SchemaField(Object.fromEntries(Object.keys(RUNEKIN.runekinSkills).map(k => [k, int(0)]))),
       affinities: affinitiesField(),

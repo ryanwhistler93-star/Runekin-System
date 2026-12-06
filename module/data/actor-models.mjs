@@ -108,6 +108,10 @@ class RunekinActorBase extends foundry.abstract.TypeDataModel {
   /** Extra Movement. */
   _movementBonus() { return 0; }
 
+  /** Extra maximum Health and Energy (Form). */
+  _healthBonus() { return 0; }
+  _energyBonus() { return 0; }
+
   /** Sum of bonuses from equipped Accessories and Runes. */
   _gearBonuses() {
     const total = { attributes: {}, skills: {}, health: 0, energy: 0, movement: 0 };
@@ -181,8 +185,8 @@ class RunekinActorBase extends foundry.abstract.TypeDataModel {
     }
 
     // Resources
-    this.health.max = Math.max(0, A("strength") + A("presence") + lvl + gear.health + (Number(buffs.health) || 0));
-    this.energy.max = Math.max(0, A("intellect") + A("presence") + lvl + gear.energy + (Number(buffs.energy) || 0));
+    this.health.max = Math.max(0, A("strength") + A("presence") + lvl + gear.health + this._healthBonus() + (Number(buffs.health) || 0));
+    this.energy.max = Math.max(0, A("intellect") + A("presence") + lvl + gear.energy + this._energyBonus() + (Number(buffs.energy) || 0));
     this.hype.max = lvl + 2;
     this.hype.spendLimit = Math.ceil(lvl / 2);
     this.movement = A("strength") + A("agility") + this._movementBonus() + gear.movement + (Number(buffs.movement) || 0);
@@ -346,6 +350,8 @@ export class RunekinData extends RunekinActorBase {
   }
 
   _movementBonus() { return this.form?.system.movementBonus ?? 0; }
+  _healthBonus() { return this.form?.system.healthBonus ?? 0; }
+  _energyBonus() { return this.form?.system.energyBonus ?? 0; }
 
   _affinityLayers() {
     const [base, gear] = super._affinityLayers();

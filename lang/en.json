@@ -926,6 +926,15 @@
       "ConfigTitle": "Fusions",
       "ConfigHint": "In the text, {10 + PL}-style expressions are worked out with the Players' Level (results round up), and chat commands such as [[damage:{10 + PL}:fire]] become buttons on the Fusion's chat card. Levels 1–4 come from the rulebook; 5–12 are drafts.",
       "Save": "Save Changes"
+    },
+    "HealthBonus": "Health Bonus",
+    "EnergyBonus": "Energy Bonus",
+    "Passive": {
+      "label": "Passive",
+      "Name": "Passive name",
+      "NamePlaceholder": "e.g. Kindle",
+      "Hint": "Always on while this Form is active. It appears beside the Form's name on the Runekin sheet; click it there to post it to chat.",
+      "PostHint": "Click to post to chat"
     }
   }
 }

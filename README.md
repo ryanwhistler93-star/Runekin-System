@@ -325,7 +325,7 @@ Target one or more tokens (T key) before rolling. The test card lists each targe
 - Health = Strength + Presence + Level; Energy = Intellect + Presence + Level; Movement = Strength + Agility (+ Form bonus); Hype max = Level + 2; Condition Value by Level.
 - Archetype bonuses on Tamers. Skill points under an Attribute can't add up to more than that Attribute (Tamers include their Archetype bonus; Runekin use their base value, not Form bonuses). Nothing is changed automatically: if they go over, a red warning appears under that Attribute until you fix it.
 - A linked Runekin shares its Tamer's Level; *Mirror Tamer* copies the Tamer's Attribute values.
-- **Forms** (items): Stage, Energy cost to Evolve, Attribute/Skill/Movement bonuses, Affinities. Evolving respects the Stage limit for your Level and, in combat, one Stage at a time. At 0 Health a Runekin reverts to a known Baby Form.
+- **Forms** (items): Stage, Energy cost to Evolve, Attribute/Skill/Movement/Health/Energy bonuses, Affinities, and a **Passive** (name and text). The active Form's Passive shows beside its name on the Runekin sheet; click it to post it to chat. Evolving respects the Stage limit for your Level and, in combat, one Stage at a time. At 0 Health a Runekin reverts to a known Baby Form.
 - **Focus**: Intellect or Presence Test, regain Energy equal to Successes.
 - **Rest**: pick the Safe Haven's Security Level; Tamer and partner recover Health and Energy, and a Tamer with 12 Exp Levels Up.
 - **Pressure tracker** (bottom-left): visible to all, GM can adjust it and apply Safe Haven Pressure loss.

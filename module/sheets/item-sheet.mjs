@@ -97,6 +97,7 @@ export class RunekinItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( context.isForm ) {
       context.stageOptions = Object.fromEntries(Object.entries(RUNEKIN.stages).map(([k, v]) => [k, v.label]));
       context.attributeRows = Object.entries(RUNEKIN.attributes).map(([key, label]) => ({ key, label, value: sys.attributeBonuses[key] }));
+      context.enrichedPassive = await foundry.applications.ux.TextEditor.implementation.enrichHTML(sys.passive?.description ?? "", { relativeTo: item });
       context.skillRows = Object.keys(RUNEKIN.runekinSkills).map(key => ({ key, label: `RUNEKIN.Skill.${key}`, value: sys.skillBonuses[key] }));
       const describe = uuid => {
         const doc = uuid ? fromUuidSync(uuid) : null;
